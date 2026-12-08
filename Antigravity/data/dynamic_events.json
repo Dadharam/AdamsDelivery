@@ -1,0 +1,317 @@
+[
+  {
+    "id": "event-2e2bf7bfaf",
+    "type": "syndicate_lead",
+    "category": "opportunity",
+    "text": "Street flyer spotted offering high cash for unopened electronics parcels.",
+    "step": 1,
+    "knowledgeState": 1,
+    "timestamp": 1795681040.5225666
+  },
+  {
+    "id": "event-e9d390f55c",
+    "type": "pulse_leak",
+    "category": "social",
+    "text": "Anonymous Pulse account posted: 'Why do all couriers look tired on Tuesdays?'",
+    "step": 2,
+    "knowledgeState": 1,
+    "timestamp": 1795681040.5304558
+  },
+  {
+    "id": "event-adeab358b8",
+    "type": "pulse_leak",
+    "category": "social",
+    "text": "Anonymous Pulse account posted: 'Why do all couriers look tired on Tuesdays?'",
+    "step": 0,
+    "knowledgeState": 2,
+    "timestamp": 1795681052.195999
+  },
+  {
+    "id": "event-59802a15af",
+    "type": "syndicate_lead",
+    "category": "opportunity",
+    "text": "Street flyer spotted offering high cash for unopened electronics parcels.",
+    "step": 2,
+    "knowledgeState": 1,
+    "timestamp": 1795681770.6398027
+  },
+  {
+    "id": "event-140f19ec56",
+    "type": "glitch_flicker",
+    "category": "anomaly",
+    "text": "Digital street sign flashed raw HTML DOM for half a second.",
+    "step": 2,
+    "knowledgeState": 1,
+    "timestamp": 1795681770.7018073
+  },
+  {
+    "id": "event-45918df14e",
+    "type": "glitch_flicker",
+    "category": "anomaly",
+    "text": "Digital street sign flashed raw HTML DOM for half a second.",
+    "step": 2,
+    "knowledgeState": 1,
+    "timestamp": 1795681828.7904832
+  },
+  {
+    "id": "event-b52e0728c5",
+    "type": "syndicate_lead",
+    "category": "opportunity",
+    "text": "Street flyer spotted offering high cash for unopened electronics parcels.",
+    "step": 2,
+    "knowledgeState": 1,
+    "timestamp": 1795681828.8526385
+  },
+  {
+    "id": "event-d16db308b5",
+    "type": "glitch_flicker",
+    "category": "anomaly",
+    "text": "Digital street sign flashed raw HTML DOM for half a second.",
+    "step": 2,
+    "knowledgeState": 1,
+    "timestamp": 1795682010.3043294
+  },
+  {
+    "id": "event-8d6e904d42",
+    "type": "bribe_offer",
+    "category": "opportunity",
+    "text": "Shady buyer Vance spotted lingering near the North-West alleyway.",
+    "step": 8,
+    "knowledgeState": 1,
+    "timestamp": 1795682430.9207156
+  },
+  {
+    "id": "event-75c26bfdad",
+    "type": "glitch_flicker",
+    "category": "anomaly",
+    "text": "Digital street sign flashed raw HTML DOM for half a second.",
+    "step": 9,
+    "knowledgeState": 1,
+    "timestamp": 1795682444.367654
+  },
+  {
+    "id": "event-5c0f2701c6",
+    "type": "pulse_leak",
+    "category": "social",
+    "text": "Anonymous Pulse account posted: 'Why do all couriers look tired on Tuesdays?'",
+    "step": 12,
+    "knowledgeState": 1,
+    "timestamp": 1795682477.4451303
+  },
+  {
+    "id": "event-5e5feabcc1",
+    "type": "syndicate_lead",
+    "category": "opportunity",
+    "text": "Street flyer spotted offering high cash for unopened electronics parcels.",
+    "step": 16,
+    "knowledgeState": 1,
+    "timestamp": 1795682512.139552
+  },
+  {
+    "id": "event-bf562c5c66",
+    "type": "traffic_jam",
+    "category": "environment",
+    "text": "Heavy freight convoy blocked 4th Ave intersections; back-alleys clear.",
+    "step": 22,
+    "knowledgeState": 1,
+    "timestamp": 1795682575.3032672
+  },
+  {
+    "id": "event-96293e20da",
+    "type": "traffic_jam",
+    "category": "environment",
+    "text": "Heavy freight convoy blocked 4th Ave intersections; back-alleys clear.",
+    "step": 23,
+    "knowledgeState": 1,
+    "timestamp": 1795682576.735354
+  },
+  {
+    "id": "event-09730d3a7d",
+    "type": "glitch_flicker",
+    "category": "anomaly",
+    "text": "Digital street sign flashed raw HTML DOM for half a second.",
+    "step": 24,
+    "knowledgeState": 1,
+    "timestamp": 1795682587.7484732
+  },
+  {
+    "id": "event-fe360de870",
+    "type": "bribe_offer",
+    "category": "opportunity",
+    "text": "Shady buyer Vance spotted lingering near the North-West alleyway.",
+    "step": 32,
+    "knowledgeState": 1,
+    "timestamp": 1795682664.8853087
+  },
+  {
+    "id": "event-cd67a32530",
+    "type": "traffic_jam",
+    "category": "environment",
+    "text": "Heavy freight convoy blocked 4th Ave intersections; back-alleys clear.",
+    "step": 33,
+    "knowledgeState": 1,
+    "timestamp": 1795682675.9642508
+  },
+  {
+    "id": "event-107b339ee3",
+    "type": "pulse_leak",
+    "category": "social",
+    "text": "Anonymous Pulse account posted: 'Why do all couriers look tired on Tuesdays?'",
+    "step": 34,
+    "knowledgeState": 1,
+    "timestamp": 1795682686.9776914
+  },
+  {
+    "id": "event-dbb9b805ac",
+    "type": "syndicate_lead",
+    "category": "opportunity",
+    "text": "Street flyer spotted offering high cash for unopened electronics parcels.",
+    "step": 35,
+    "knowledgeState": 1,
+    "timestamp": 1795682697.9895747
+  },
+  {
+    "id": "event-2e784a9b09",
+    "type": "bribe_offer",
+    "category": "opportunity",
+    "text": "Shady buyer Vance spotted lingering near the North-West alleyway.",
+    "step": 44,
+    "knowledgeState": 1,
+    "timestamp": 1795682786.156945
+  },
+  {
+    "id": "event-2bd33b8194",
+    "type": "glitch_flicker",
+    "category": "anomaly",
+    "text": "Digital street sign flashed raw HTML DOM for half a second.",
+    "step": 46,
+    "knowledgeState": 1,
+    "timestamp": 1795682808.1822271
+  },
+  {
+    "id": "event-6bcad9665f",
+    "type": "pulse_leak",
+    "category": "social",
+    "text": "Anonymous Pulse account posted: 'Why do all couriers look tired on Tuesdays?'",
+    "step": 48,
+    "knowledgeState": 1,
+    "timestamp": 1795682830.206278
+  },
+  {
+    "id": "event-957a104323",
+    "type": "bribe_offer",
+    "category": "opportunity",
+    "text": "Shady buyer Vance spotted lingering near the North-West alleyway.",
+    "step": 49,
+    "knowledgeState": 1,
+    "timestamp": 1795682841.2202547
+  },
+  {
+    "id": "event-7780411cb0",
+    "type": "bribe_offer",
+    "category": "opportunity",
+    "text": "Shady buyer Vance spotted lingering near the North-West alleyway.",
+    "step": 51,
+    "knowledgeState": 1,
+    "timestamp": 1795682863.2452378
+  },
+  {
+    "id": "event-3e79f0a549",
+    "type": "bribe_offer",
+    "category": "opportunity",
+    "text": "Shady buyer Vance spotted lingering near the North-West alleyway.",
+    "step": 53,
+    "knowledgeState": 1,
+    "timestamp": 1795682885.2699773
+  },
+  {
+    "id": "event-68dd0868eb",
+    "type": "weather_shift",
+    "category": "environment",
+    "text": "Cold industrial fog rolls across District 4; visibility reduced.",
+    "step": 54,
+    "knowledgeState": 1,
+    "timestamp": 1795682896.2814465
+  },
+  {
+    "id": "event-3949f36fbf",
+    "type": "syndicate_lead",
+    "category": "opportunity",
+    "text": "Street flyer spotted offering high cash for unopened electronics parcels.",
+    "step": 56,
+    "knowledgeState": 1,
+    "timestamp": 1795682916.3674693
+  },
+  {
+    "id": "event-a4264545cc",
+    "type": "syndicate_lead",
+    "category": "opportunity",
+    "text": "Street flyer spotted offering high cash for unopened electronics parcels.",
+    "step": 62,
+    "knowledgeState": 1,
+    "timestamp": 1795685418.4320307
+  },
+  {
+    "id": "event-b4d2b8705c",
+    "type": "glitch_flicker",
+    "category": "anomaly",
+    "text": "Digital street sign flashed raw HTML DOM for half a second.",
+    "step": 69,
+    "knowledgeState": 1,
+    "timestamp": 1795685510.4936976
+  },
+  {
+    "id": "event-25201c1eda",
+    "type": "weather_shift",
+    "category": "environment",
+    "text": "Cold industrial fog rolls across District 4; visibility reduced.",
+    "step": 70,
+    "knowledgeState": 1,
+    "timestamp": 1795685521.5670497
+  },
+  {
+    "id": "event-457080f44d",
+    "type": "bribe_offer",
+    "category": "opportunity",
+    "text": "Shady buyer Vance spotted lingering near the North-West alleyway.",
+    "step": 72,
+    "knowledgeState": 1,
+    "timestamp": 1795685543.7807093
+  },
+  {
+    "id": "event-5344ff6d1b",
+    "type": "weather_shift",
+    "category": "environment",
+    "text": "Cold industrial fog rolls across District 4; visibility reduced.",
+    "step": 82,
+    "knowledgeState": 1,
+    "timestamp": 1796710770.0528731
+  },
+  {
+    "id": "event-a432784b07",
+    "type": "traffic_jam",
+    "category": "environment",
+    "text": "Heavy freight convoy blocked 4th Ave intersections; back-alleys clear.",
+    "step": 88,
+    "knowledgeState": 1,
+    "timestamp": 1796710827.799604
+  },
+  {
+    "id": "event-c54cd8ff8e",
+    "type": "pulse_leak",
+    "category": "social",
+    "text": "Anonymous Pulse account posted: 'Why do all couriers look tired on Tuesdays?'",
+    "step": 89,
+    "knowledgeState": 1,
+    "timestamp": 1796710842.273314
+  },
+  {
+    "id": "event-c7f568a9a9",
+    "type": "traffic_jam",
+    "category": "environment",
+    "text": "Heavy freight convoy blocked 4th Ave intersections; back-alleys clear.",
+    "step": 90,
+    "knowledgeState": 1,
+    "timestamp": 1796710853.2937613
+  }
+]

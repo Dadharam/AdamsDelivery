@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADAM'S DELIVERY</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171310'/%3E%3Cpath d='M7 22l9-13 9 13h-4.5L16 15l-4.5 7z' fill='%23f6bd60'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/phone.css">
+</head>
+<body>
+
+<div id="loading">
+    <h1>ADAM'S DELIVERY</h1>
+    <div class="loader"><div></div></div>
+</div>
+
+<!-- PUBLIC TITLE SCREEN (Intentionally mundane delivery game identity) -->
+<div id="titleScreen">
+    <div class="logo">ADAM'S DELIVERY</div>
+    <div class="subtitle">SWIFTDROP // URBAN COURIER NETWORK</div>
+    <div class="loopBanner" id="loopBanner"></div>
+
+    <div class="titleButtons">
+        <button class="mainBtn" id="startBtn">START SHIFT</button>
+        <button class="secondaryBtn" id="resetBtn">NEW SHIFT SAVE</button>
+        <button class="secondaryBtn" id="shiftLogsBtn">SHIFT ARCHIVE</button>
+    </div>
+</div>
+
+<!-- SWIFTDROP DRIVER OPTIMIZATION PROFILE ONBOARDING -->
+<div id="questionnaire">
+    <div class="questionBox">
+        <div class="questionTop" id="questionNumber">SWIFTDROP ONBOARDING // 01</div>
+        <div class="questionSub">
+            Driver Optimization Profile — optimizes route assignments, customer compatibility, bonuses, and job recommendations.
+        </div>
+        <h2 id="questionText"></h2>
+        <div class="answers" id="answers"></div>
+        <div class="progress"><div id="progressBar"></div></div>
+    </div>
+</div>
+
+<div id="profileReveal">
+    <div class="classification">SWIFTDROP DRIVER OPTIMIZATION PROFILE</div>
+    <div class="archetype" id="archetypeText">THE CALCULATOR</div>
+    <div class="archetypeRole" id="archetypeRole">Route Efficiency &amp; Analytical Dispatch</div>
+    <div class="profileSmall" id="archetypeDesc"></div>
+    <div class="profilePerks" id="archetypePerks"></div>
+    <div class="revealActions">
+        <button class="mainBtn" id="enterGame">ACCEPT RECOMMENDATION &amp; CLOCK IN</button>
+        <button class="secondaryBtn" id="viewOtherProfilesBtn">VIEW OTHER PROFILES</button>
+    </div>
+</div>
+
+<div id="profileBrowser">
+    <div class="browserBox">
+        <div class="questionTop">SWIFTDROP // MANUAL PROFILE OVERRIDE</div>
+        <h2 style="font-size:22px; margin-bottom:6px;">Select Your Preferred Courier Build</h2>
+        <div class="questionSub" style="margin-bottom:0;">Choose any driver profile below to customize your SwiftDrop work assignment style.</div>
+        <div class="profileGrid" id="profileGrid"></div>
+    </div>
+</div>
+
+<!-- 3D GAME VIEWPORT -->
+<div id="game">
+    <canvas id="gameCanvas"></canvas>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+    <div class="topLeft">
+        <div class="brand">SWIFTDROP</div>
+        <div class="role" id="roleTag">COURIER SHIFT // ACT 1</div>
+        <div id="gameClockDisplay" style="font-size:11px;color:#f6bd60;margin-top:3px;letter-spacing:2px;text-shadow:0 1px 4px rgba(0,0,0,0.7);"></div>
+        <div id="domBleedTag">&lt;div class="subject" realm="VIRAL_REALM"&gt;</div>
+    </div>
+
+    <div class="topRight">
+        <div class="money" id="money">$45</div>
+        <div class="rating" id="rating">DRIVER RATING ★ 5.00</div>
+        <div id="perfBadge" style="pointer-events:auto; font-size:11px; color:#a8b3c4; margin-top:5px; cursor:pointer; letter-spacing:1px; background:rgba(15,13,11,0.72); padding:3px 8px; border-radius:4px; border:1px solid #3d342a; display:inline-block;" title="Click or press [O] to change graphics quality">60 FPS • BALANCED [O]</div>
+    </div>
+
+    <div class="quest">
+        <div class="questLabel">CURRENT ASSIGNMENT</div>
+        <div class="questTitle" id="questTitle">START SHIFT</div>
+        <div class="questObjective" id="questObjective">Report to SwiftDrop HQ dispatch desk.</div>
+        <div class="timer" id="timer"></div>
+        <div class="scooterBadge" id="scooterBadge">ON FOOT • STAMINA 100%</div>
+    </div>
+
+    <canvas id="minimap" width="170" height="170"></canvas>
+    <div id="staminaBarWrap">
+        <div id="staminaBarFill"></div>
+    </div>
+    <button id="phoneToggleBtn">📱 PHONE [TAB]</button>
+
+    <div id="crosshair"></div>
+    <div class="interact" id="interact">[ E ] INTERACT</div>
+    <div class="toast" id="toast"></div>
+
+    <div class="controls">
+        WASD — MOVE / RIDE<br>
+        SHIFT — SPRINT &nbsp;|&nbsp; SPACE — JUMP / BRAKE<br>
+        F — MOUNT / DISMOUNT SCOOTER &nbsp;|&nbsp; H — HEADLIGHT<br>
+        E — INTERACT &nbsp;|&nbsp; TAB / M — PHONE &nbsp;|&nbsp; C — CAMERA<br>
+        P — DRIVER PROFILE &nbsp;|&nbsp; N — MUTE &nbsp;|&nbsp; O — GRAPHICS<br>
+        <span id="powerHint" style="display:none; color:#4ee1ff;"></span>
+    </div>
+</div>
+
+<!-- IN-WORLD SMARTPHONE OS -->
+<div id="phoneOverlay">
+    <div class="phoneShell">
+        <div class="phoneStatusBar">
+            <span id="phoneClock">16:10</span>
+            <span>SWIFTDROP OS</span>
+            <span id="phoneSignal">5G</span>
+        </div>
+        <div class="phoneHeader">
+            <button id="phoneBackBtn">◀ HOME</button>
+            <div id="phoneAppTitle">SWIFTDROP MOBILE OS</div>
+            <button id="phoneCloseBtn">✕</button>
+        </div>
+        <div id="phoneScreen"></div>
+    </div>
+</div>
+
+<!-- DIALOGUE -->
+<div id="dialogue">
+    <div class="dialogueName" id="dialogueName">SWIFTDROP</div>
+    <div class="dialogueText" id="dialogueText"></div>
+    <div class="dialogueChoices" id="dialogueChoices"></div>
+</div>
+
+<!-- DRIVER PROFILE MODAL -->
+<div id="profileModal">
+    <div class="profileCard">
+        <div class="questionTop" style="margin-bottom:6px;">SWIFTDROP DRIVER CARD</div>
+        <h2 id="modalArchetype" style="margin-bottom:14px;">THE CALCULATOR</h2>
+        <div class="stat"><span>Completed Deliveries</span><span id="modalDeliveries">0</span></div>
+        <div class="stat"><span>Cash Balance</span><span id="modalMoney">$45</span></div>
+        <div class="stat"><span>Driver Rating</span><span id="modalRating">5.00 ★</span></div>
+        <div class="stat"><span>Shift Assignment</span><span id="modalShift">ACT 1</span></div>
+        <div id="modalAbilitySection" style="display:none; margin-top:10px;"></div>
+        <button class="secondaryBtn" id="closeProfileModalBtn" style="margin-top:18px; width:100%;">CLOSE</button>
+    </div>
+</div>
+
+<!-- SHIFT ARCHIVE MODAL -->
+<div id="archiveModal">
+    <div class="archiveCardBox">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <div class="questionTop" style="margin-bottom:4px;">DISPATCH LOGS // SHIFT RECORDS</div>
+                <h2 style="font-size:20px;">Shift History &amp; Records Archive</h2>
+            </div>
+            <button class="secondaryBtn" id="closeArchiveBtn">CLOSE</button>
+        </div>
+        <div class="archiveGrid" id="archiveGrid"></div>
+    </div>
+</div>
+
+<!-- ENDING RESOLUTION SCREEN -->
+<div id="endingScreen">
+    <div class="endingBadge" id="endingBadge">SHIFT CONCLUDED</div>
+    <div class="endingTagline" id="endingTagline"></div>
+    <div class="endingDescription" id="endingDescription"></div>
+    <div class="endingTelemetry" id="endingTelemetry"></div>
+    <div class="titleButtons" style="margin-top:0;">
+        <button class="mainBtn" id="enterLoopBtn">ENTER THE LOOP (NG+)</button>
+        <button class="secondaryBtn" id="restartFreshBtn">NEW SHIFT IN REALM</button>
+    </div>
+</div>
+
+<!-- IRREVERSIBLE SERVER-SIDE NULL LOCK SCREEN -->
+<div id="nullLockScreen">
+    <div class="nullHeader">⬛ SIMULATION TERMINATED</div>
+    <div class="nullBox">
+        <p style="font-size:16px; color:#ff6666; margin-bottom:12px;">
+            <b>SIMULATION TERMINATED — REALM ID PERMANENTLY DESTROYED</b>
+        </p>
+        <p style="margin-bottom:10px;">
+            <b>REALM ID:</b> <span id="nullRealmId"></span><br>
+            <b>TERMINATED AT:</b> <span id="nullTimestamp"></span>
+        </p>
+        <p id="nullReason"></p>
+        <p style="margin-top:14px; font-size:12px; color:#a88888;">
+            Server enforcement active: Clearing browser cookies or localStorage will not restore a terminated Realm ID.
+        </p>
+    </div>
+    <div style="max-width:620px; width:100%; text-align:left; font-size:12px; color:#8f7272; margin-bottom:16px;">
+        <div style="margin-bottom:6px; letter-spacing:1px;">PERMANENTLY TERMINATED REALM REGISTRY:</div>
+        <ul id="nullRegistryList" style="padding-left:18px; line-height:1.6;"></ul>
+    </div>
+    <button class="secondaryBtn" id="provisionNewRealmBtn">PROVISION SEPARATE NEW REALM INSTANCE</button>
+    <div class="nullFooterNote">
+        Note: Provisioning creates a brand-new unlinked Realm ID while keeping the terminated Realm ID permanently dead.
+    </div>
+</div>
+
+<div id="deliveryPopup">
+    <div class="dpAmount" id="dpAmount">+$0</div>
+    <div class="dpRating" id="dpRating">★ 5.0</div>
+</div>
+<div id="impactFlash"></div>
+<div class="errorScreen" id="errorScreen"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/CopyShader.js"></script>
+<script src="vendor/LuminosityHighPassShader.js"></script>
+<script src="vendor/EffectComposer.js"></script>
+<script src="vendor/RenderPass.js"></script>
+<script src="vendor/ShaderPass.js"></script>
+<script src="vendor/UnrealBloomPass.js"></script>
+<script src="js/canon.js"></script>
+<script src="js/api.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/glitches.js"></script>
+<script src="js/world.js"></script>
+<script src="js/player.js"></script>
+<script src="js/profiles.js"></script>
+<script src="js/phone.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/narrative.js"></script>
+<script src="js/endings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

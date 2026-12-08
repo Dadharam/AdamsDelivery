@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adam's Delivery: Extended Shift</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#05070a;
+    font-family:Arial,Helvetica,sans-serif;
+    color:white;
+}
+
+#game{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:none;
+}
+
+canvas{
+    display:block;
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+#loading{
+    position:fixed;
+    inset:0;
+    background:#05070a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:9999;
+}
+
+#loading h1{
+    font-size:42px;
+    letter-spacing:8px;
+    margin-bottom:20px;
+}
+
+.loader{
+    width:260px;
+    height:4px;
+    background:#20242b;
+    overflow:hidden;
+}
+
+.loader div{
+    width:40%;
+    height:100%;
+    background:#fff;
+    animation:load 1.2s infinite;
+}
+
+@keyframes load{
+    from{transform:translateX(-100%)}
+    to{transform:translateX(350%)}
+}
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+#titleScreen{
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at center,#202833 0%,#080b0f 45%,#030405 100%);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:500;
+}
+
+.logo{
+    font-size:72px;
+    font-weight:900;
+    letter-spacing:8px;
+}
+
+.subtitle{
+    color:#9da6b3;
+    margin-top:8px;
+    letter-spacing:4px;
+}
+
+.titleButtons{
+    margin-top:50px;
+    display:flex;
+    gap:15px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.mainBtn{
+    padding:15px 30px;
+    background:#fff;
+    color:#050505;
+    font-weight:bold;
+    letter-spacing:2px;
+    border-radius:3px;
+    transition: 0.2s;
+}
+
+.mainBtn:hover{
+    background:#cfd5dc;
+}
+
+.secondaryBtn{
+    padding:15px 30px;
+    background:#171c23;
+    color:#fff;
+    border:1px solid #303741;
+    border-radius:3px;
+    transition: 0.2s;
+}
+
+.secondaryBtn:hover {
+    background: #232932;
+}
+
+/* =========================================================
+   QUESTIONNAIRE
+========================================================= */
+
+#questionnaire{
+    position:fixed;
+    inset:0;
+    z-index:600;
+    background:#07090c;
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+
+.questionBox{
+    width:min(760px,92vw);
+    background:#10141a;
+    border:1px solid #292f38;
+    padding:45px;
+    box-shadow:0 20px 80px rgba(0,0,0,.6);
+}
+
+.questionTop{
+    color:#7f8996;
+    font-size:12px;
+    letter-spacing:3px;
+    margin-bottom:15px;
+}
+
+.questionBox h2{
+    font-size:30px;
+    margin-bottom:35px;
+}
+
+.answers{
+    display:grid;
+    gap:12px;
+}
+
+.answer{
+    padding:17px;
+    text-align:left;
+    color:#dce1e7;
+    background:#181d24;
+    border:1px solid #2c333d;
+    transition:.15s;
+}
+
+.answer:hover{
+    background:#242b34;
+    transform:translateX(4px);
+}
+
+.progress{
+    margin-top:30px;
+    height:3px;
+    background:#252a31;
+}
+
+.progress div{
+    height:100%;
+    background:white;
+    transition:.3s;
+}
+
+/* =========================================================
+   PROFILE REVEAL
+========================================================= */
+
+#profileReveal{
+    position:fixed;
+    inset:0;
+    background:#050607;
+    z-index:700;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    flex-direction:column;
+}
+
+.classification{
+    font-size:11px;
+    letter-spacing:5px;
+    color:#7e8792;
+}
+
+.archetype{
+    font-size:64px;
+    font-weight:900;
+    letter-spacing:5px;
+    margin:25px 0;
+}
+
+.profileSmall{
+    color:#69737f;
+    max-width:450px;
+    line-height:1.6;
+}
+
+#enterGame{
+    margin-top:40px;
+}
+
+/* =========================================================
+   HUD
+========================================================= */
+
+#hud{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    display:none;
+    z-index:100;
+}
+
+.topLeft{
+    position:absolute;
+    left:25px;
+    top:20px;
+}
+
+.brand{
+    font-weight:900;
+    letter-spacing:3px;
+}
+
+.role{
+    color:#8d98a5;
+    font-size:11px;
+    margin-top:5px;
+}
+
+.topRight{
+    position:absolute;
+    right:25px;
+    top:20px;
+    text-align:right;
+}
+
+.money{
+    font-size:22px;
+    font-weight:bold;
+    transition: color 0.3s;
+}
+
+.rating{
+    color:#b9c1ca;
+    font-size:12px;
+    margin-top:4px;
+}
+
+.quest{
+    position:absolute;
+    left:25px;
+    top:95px;
+    width:300px;
+    background:rgba(5,8,11,.78);
+    border-left:3px solid white;
+    padding:15px;
+}
+
+.questLabel{
+    color:#89939f;
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.questTitle{
+    margin-top:6px;
+    font-weight:bold;
+}
+
+.questObjective{
+    margin-top:6px;
+    color:#c0c7cf;
+    font-size:13px;
+    line-height:1.4;
+}
+
+.timer{
+    margin-top:10px;
+    font-weight:bold;
+    color:#fff;
+}
+
+#crosshair{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:18px;
+    height:18px;
+}
+
+#crosshair:before,
+#crosshair:after{
+    content:"";
+    position:absolute;
+    background:white;
+    opacity:.85;
+}
+
+#crosshair:before{
+    width:2px;
+    height:18px;
+    left:8px;
+}
+
+#crosshair:after{
+    width:18px;
+    height:2px;
+    top:8px;
+}
+
+.interact{
+    position:absolute;
+    left:50%;
+    bottom:100px;
+    transform:translateX(-50%);
+    background:rgba(0,0,0,.7);
+    border:1px solid #606872;
+    padding:10px 16px;
+    font-size:12px;
+    letter-spacing:1px;
+    display:none;
+}
+
+.controls{
+    position:absolute;
+    right:25px;
+    bottom:20px;
+    text-align:right;
+    color:#727d89;
+    font-size:11px;
+    line-height:1.7;
+}
+
+/* =========================================================
+   MINIMAP
+========================================================= */
+
+#minimap{
+    position:absolute;
+    right:25px;
+    top:100px;
+    width:170px;
+    height:170px;
+    border:1px solid #4b535e;
+    background:rgba(5,7,9,.75);
+}
+
+/* =========================================================
+   DIALOGUE
+========================================================= */
+
+#dialogue{
+    position:fixed;
+    left:50%;
+    bottom:35px;
+    transform:translateX(-50%);
+    width:min(760px,90vw);
+    background:rgba(7,9,12,.95);
+    border:1px solid #353c46;
+    padding:22px;
+    z-index:300;
+    display:none;
+    pointer-events: auto;
+}
+
+.dialogueName{
+    color:#fff;
+    font-size:12px;
+    letter-spacing:2px;
+    margin-bottom:10px;
+}
+
+.dialogueText{
+    color:#c7cdd5;
+    line-height:1.6;
+    min-height:48px;
+}
+
+.dialogueChoices{
+    display:flex;
+    gap:10px;
+    margin-top:18px;
+}
+
+.choiceBtn{
+    padding:11px 20px;
+    background:#e9edf1;
+    color:#050608;
+    font-weight:bold;
+    cursor: pointer;
+}
+
+.choiceBtn:hover {
+    background: #ffffff;
+}
+
+.choiceBtn.secondary{
+    background:#1b2027;
+    color:white;
+    border:1px solid #353c45;
+}
+
+.choiceBtn.secondary:hover {
+    background: #252b34;
+}
+
+/* =========================================================
+   PROFILE MODAL
+========================================================= */
+
+#profileModal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.72);
+    z-index:400;
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+
+.profileCard{
+    width:400px;
+    background:#11151b;
+    border:1px solid #323943;
+    padding:30px;
+}
+
+.profileCard h2{
+    margin-bottom:10px;
+}
+
+.stat{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid #272d35;
+    padding:12px 0;
+    color:#9da7b2;
+}
+
+.stat span:last-child{
+    color:white;
+}
+
+/* =========================================================
+   ENDINGS / GLITCH
+========================================================= */
+
+#glitch{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:none;
+    background:#050000;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    padding: 20px;
+}
+
+.glitchText{
+    font-family:monospace;
+    color:#fff;
+    font-size:36px;
+    font-weight: bold;
+    letter-spacing:4px;
+    margin-bottom: 20px;
+}
+
+.glitchSub{
+    color:#888;
+    font-family:monospace;
+    max-width: 600px;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.errorScreen{
+    position:fixed;
+    inset:0;
+    background:#080000;
+    color:#ff6d6d;
+    z-index:99999;
+    display:none;
+    padding:30px;
+    font-family:monospace;
+    white-space:pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+    <h1>SWIFTDROP</h1>
+    <div class="loader"><div></div></div>
+</div>
+
+<div id="titleScreen">
+    <div class="logo">ADAM'S DELIVERY</div>
+    <div class="subtitle">SWIFTDROP // DELIVERY NETWORK</div>
+
+    <div class="titleButtons">
+        <button class="mainBtn" id="startBtn">START SHIFT</button>
+        <button class="secondaryBtn" id="resetBtn">RESET SAVE</button>
+    </div>
+</div>
+
+<div id="questionnaire">
+    <div class="questionBox">
+        <div class="questionTop" id="questionNumber">PROFILE CONFIGURATION // 01</div>
+        <h2 id="questionText"></h2>
+        <div class="answers" id="answers"></div>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+    </div>
+</div>
+
+<div id="profileReveal">
+    <div class="classification">PROFILE CLASSIFICATION</div>
+    <div class="archetype" id="archetypeText">THE CALCULATOR</div>
+    <div class="profileSmall">
+        Classification complete.<br>
+        Your working profile has been assigned.
+    </div>
+    <button class="mainBtn" id="enterGame">ENTER SHIFT</button>
+</div>
+
+<div id="game">
+    <canvas id="gameCanvas"></canvas>
+</div>
+
+<div id="hud">
+    <div class="topLeft">
+        <div class="brand">SWIFTDROP</div>
+        <div class="role">DELIVERY OPERATIVE // ACT 1</div>
+    </div>
+
+    <div class="topRight">
+        <div class="money" id="money">$0</div>
+        <div class="rating" id="rating">DRIVER RATING ★ 5.00</div>
+    </div>
+
+    <div class="quest">
+        <div class="questLabel">CURRENT CONTRACT</div>
+        <div class="questTitle" id="questTitle">FIRST DAY</div>
+        <div class="questObjective" id="questObjective">
+            Report to SwiftDrop HQ.
+        </div>
+        <div class="timer" id="timer"></div>
+    </div>
+
+    <div id="crosshair"></div>
+
+    <div class="interact" id="interact">
+        [ E ] INTERACT
+    </div>
+
+    <canvas id="minimap" width="170" height="170"></canvas>
+
+    <div class="controls">
+        WASD — MOVE<br>
+        SHIFT — SPRINT<br>
+        SPACE — JUMP<br>
+        E — INTERACT<br>
+        P — PROFILE<br>
+        ESC — RELEASE MOUSE
+    </div>
+</div>
+
+<div id="dialogue">
+    <div class="dialogueName" id="dialogueName">SWIFTDROP</div>
+    <div class="dialogueText" id="dialogueText"></div>
+    <div class="dialogueChoices" id="dialogueChoices"></div>
+</div>
+
+<div id="profileModal">
+    <div class="profileCard">
+        <h2 id="modalArchetype">THE CALCULATOR</h2>
+        <div class="stat">
+            <span>Deliveries</span>
+            <span id="modalDeliveries">0</span>
+        </div>
+        <div class="stat">
+            <span>Money</span>
+            <span id="modalMoney">$0</span>
+        </div>
+        <div class="stat">
+            <span>Rating</span>
+            <span id="modalRating">5.00</span>
+        </div>
+        <div class="stat">
+            <span>Shift</span>
+            <span>ACT 1</span>
+        </div>
+    </div>
+</div>
+
+<div id="glitch">
+    <div class="glitchText">ENDING UNLOCKED</div>
+    <div class="glitchSub">World State Terminated.</div>
+    <button class="secondaryBtn" id="returnTitle" style="margin-top:40px;">
+        RESTART SHIFT
+    </button>
+</div>
+
+<div class="errorScreen" id="errorScreen"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+"use strict";
+
+/* =========================================================
+   ERROR HANDLING
+========================================================= */
+
+window.onerror = function(message, source, line, column, error){
+    const screen = document.getElementById("errorScreen");
+    if(screen){
+        screen.style.display = "block";
+        screen.textContent =
+            "GAME ERROR\n\n" + message +
+            "\n\nLine: " + line +
+            "\nColumn: " + column +
+            "\n\nIf Three.js failed to load, check your internet connection.";
+    }
+};
+
+/* =========================================================
+   SAVE SYSTEM
+========================================================= */
+
+const saveSystem = {
+    KEY:"ADAMS_DELIVERY_SAVE_V2",
+
+    defaultData(){
+        return {
+            player:{
+                money:0, deliveries:0, ratingSum:0, ratingCount:0, archetype:null
+            },
+            swiftDrop:{
+                level:1, completedDeliveries:0, totalMoney:0, ratingSum:0, timeRemainingTotal:0
+            },
+            hidden:{
+                nullThreshold:0, anomalyLevel:0, loyalty:0, curiosity:0
+            },
+            story:{
+                act:1, quest:"gotoHQ", alleyAccepted:false, alleyCompleted:false
+            },
+            world:{
+                time:12, anomaly:false
+            }
+        };
+    },
+    load(){
+        try{
+            const raw = localStorage.getItem(this.KEY);
+            if(!raw) return this.defaultData();
+            return Object.assign(this.defaultData(), JSON.parse(raw));
+        }catch(e){
+            return this.defaultData();
+        }
+    },
+    save(){
+        localStorage.setItem(this.KEY, JSON.stringify(gameState));
+    },
+    reset(){
+        localStorage.removeItem(this.KEY);
+    }
+};
+
+let gameState = saveSystem.load();
+
+/* =========================================================
+   QUESTIONNAIRE
+========================================================= */
+
+const questions = [
+{
+    text:"You have one hour before an important deadline. What do you do?",
+    answers:[
+        ["Plan the fastest route and execute it.",{calculator:3}],
+        ["Take a risky shortcut nobody else would try.",{athletic:2,oil:1}],
+        ["Find a clever workaround using whatever is available.",{spice:3}],
+        ["Look for the option with the highest financial payoff.",{money:3}],
+        ["Take control and make your own solution.",{oil:2,iron:1}],
+        ["Stick to the reliable method that won't fail.",{iron:3}]
+    ]
+},
+{
+    text:"A stranger offers you a deal. You don't completely trust them.",
+    answers:[
+        ["Calculate the probability of getting burned.",{calculator:3}],
+        ["Accept. Worst case, you improvise.",{athletic:3}],
+        ["Talk to them until you understand what they want.",{spice:3}],
+        ["Ask what the deal is worth.",{money:3}],
+        ["Take the deal if it gives you leverage.",{oil:3}],
+        ["Decline unless the terms are completely clear.",{iron:3}]
+    ]
+},
+{
+    text:"You discover an unattended package.",
+    answers:[
+        ["Inspect it logically.",{calculator:3}],
+        ["Open it.",{athletic:3}],
+        ["Ask nearby people if they know anything.",{spice:3}],
+        ["Determine whether it has value.",{money:3}],
+        ["Take it before someone else does.",{oil:3}],
+        ["Leave it where it is and report it.",{iron:3}]
+    ]
+},
+{
+    text:"Your team is losing.",
+    answers:[
+        ["Identify the bottleneck.",{calculator:3}],
+        ["Push harder.",{athletic:3}],
+        ["Change the strategy completely.",{spice:3}],
+        ["Put the strongest resource where it matters.",{money:3}],
+        ["Take command.",{oil:3}],
+        ["Stabilize the team first.",{iron:3}]
+    ]
+},
+{
+    text:"Which sounds most satisfying?",
+    answers:[
+        ["Solving a problem nobody else could solve.",{calculator:3}],
+        ["Pulling off something almost impossible.",{athletic:3}],
+        ["Turning chaos into an advantage.",{spice:3}],
+        ["Building something extremely valuable.",{money:3}],
+        ["Controlling a massive operation.",{oil:3}],
+        ["Becoming almost impossible to stop.",{iron:3}]
+    ]
+}
+];
+
+let questionnaireScores = { calculator:0, athletic:0, spice:0, money:0, oil:0, iron:0 };
+let currentQuestion = 0;
+
+function beginQuestionnaire(){
+    document.getElementById("titleScreen").style.display="none";
+    document.getElementById("questionnaire").style.display="flex";
+    currentQuestion=0;
+    questionnaireScores = { calculator:0, athletic:0, spice:0, money:0, oil:0, iron:0 };
+    renderQuestion();
+}
+
+function renderQuestion(){
+    const q=questions[currentQuestion];
+    document.getElementById("questionNumber").textContent = "PROFILE CONFIGURATION // " + String(currentQuestion+1).padStart(2,"0");
+    document.getElementById("questionText").textContent=q.text;
+    
+    const answers=document.getElementById("answers");
+    answers.innerHTML="";
+    
+    q.answers.forEach(answer=>{
+        const btn=document.createElement("button");
+        btn.className="answer";
+        btn.textContent=answer[0];
+        btn.onclick=()=>{
+            const score=answer[1];
+            Object.keys(score).forEach(key=>{ questionnaireScores[key]+=score[key]; });
+            currentQuestion++;
+            if(currentQuestion>=questions.length){
+                finishQuestionnaire();
+            }else{
+                renderQuestion();
+            }
+        };
+        answers.appendChild(btn);
+    });
+    document.getElementById("progressBar").style.width = ((currentQuestion)/questions.length*100)+"%";
+}
+
+function finishQuestionnaire(){
+    let best="calculator";
+    let highest=-Infinity;
+    Object.keys(questionnaireScores).forEach(key=>{
+        if(questionnaireScores[key]>highest){
+            highest=questionnaireScores[key];
+            best=key;
+        }
+    });
+
+    const names={
+        calculator:"THE CALCULATOR",
+        athletic:"THE ATHLETIC HEIST",
+        spice:"SPICE BOMB",
+        money:"MONEY GOD",
+        oil:"OIL TYCOON",
+        iron:"IRON BODY"
+    };
+
+    gameState.player.archetype=names[best];
+    saveSystem.save();
+    
+    document.getElementById("questionnaire").style.display="none";
+    document.getElementById("archetypeText").textContent=names[best];
+    document.getElementById("profileReveal").style.display="flex";
+}
+
+/* =========================================================
+   THREE.JS SETUP
+========================================================= */
+let scene, camera, renderer, player;
+let playerVelocityY=0, playerGrounded=true, yaw=0, pitch=0;
+let keys={}, interactPressed=false, pointerLocked=false;
+const clock=new THREE.Clock();
+
+const worldObjects=[];
+const interactables=[];
+const WORLD_SIZE=240;
+
+function material(color){
+    return new THREE.MeshLambertMaterial({ color:color });
+}
+
+function cube(w,h,d,color,x,y,z){
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), material(color));
+    mesh.position.set(x,y,z);
+    scene.add(mesh);
+    worldObjects.push(mesh);
+    return mesh;
+}
+
+function createWorld(){
+    const ground=new THREE.Mesh(new THREE.PlaneGeometry(WORLD_SIZE,WORLD_SIZE), material(0x3b4044));
+    ground.rotation.x=-Math.PI/2;
+    ground.position.y=0;
+    scene.add(ground);
+
+    createRoad(0,0,WORLD_SIZE,16);
+    createRoad(0,0,16,WORLD_SIZE);
+    createRoad(-65,0,12,WORLD_SIZE);
+    createRoad(65,0,12,WORLD_SIZE);
+    createRoad(0,-65,WORLD_SIZE,12);
+    createRoad(0,65,WORLD_SIZE,12);
+
+    const blocks=[
+        [-40,-40], [40,-40], [-40,40], [40,40],
+        [-85,-40], [85,-40], [-85,40], [85,40],
+        [-40,-90], [40,-90], [-40,90], [40,90]
+    ];
+
+    blocks.forEach(([x,z])=>{
+        let placed = 0;
+        let attempts = 0;
+        
+        // This while loop fixes the infinite loading bug by limiting generation attempts per block
+        while(placed < 5 && attempts < 20){
+            attempts++;
+            const bx=x+(Math.random()*25-12);
+            const bz=z+(Math.random()*25-12);
+            const w=8+Math.random()*10;
+            const d=8+Math.random()*10;
+            const h=6+Math.random()*18;
+
+            const questLocations=[
+                {x:0, z:-14}, {x:45, z:30}, {x:-55, z:34}, {x:-33.5, z:-5}, {x:33, z:26}
+            ];
+
+            const overlapsQuestLocation = questLocations.some(point=>{
+                return(Math.abs(bx-point.x)<(w/2)+5 && Math.abs(bz-point.z)<(d/2)+5);
+            });
+
+            if(overlapsQuestLocation){
+                continue;
+            }
+            cube(w, h, d, randomBuildingColor(), bx, h/2, bz);
+            placed++;
+        }
+    });
+
+    createHQ();
+    createBlock7();
+    createCafe();
+    createAlley();
+    createShadyNPC();
+    createStreetLights();
+    createCars();
+    createNPCs();
+}
+
+function randomBuildingColor(){
+    const colors=[0x59616a, 0x6b625b, 0x535d63, 0x66686a, 0x4c555d];
+    return colors[Math.floor(Math.random()*colors.length)];
+}
+
+function createRoad(x,z,w,d){
+    cube(w, .05, d, 0x1b1d20, x, .025, z);
+}
+
+function createHQ(){
+    const building=cube(28, 9, 22, 0x303a45, 0, 4.5, -28);
+    building.name="SwiftDrop HQ";
+    const sign=cube(16, 3, .4, 0xe9edf2, 0, 7, -16.7);
+    sign.name="SWIFTDROP";
+    const zone=createZone("hq", 0, -14);
+    zone.userData.label="SWIFTDROP HQ";
+}
+
+function createBlock7(){
+    cube(20, 7, 20, 0x514d48, 45, 3.5, 42);
+    createZone("block7", 45, 30);
+}
+
+function createCafe(){
+    cube(18, 6, 15, 0x604f43, -55, 3, 45);
+    createZone("cafe", -55, 34);
+}
+
+function createAlley(){
+    cube(8, 7, 35, 0x33373c, -45, 3.5, -5);
+    cube(8, 7, 35, 0x33373c, -22, 3.5, -5);
+    createZone("alley", -33.5, -5);
+}
+
+function createShadyNPC(){
+    const zone = createZone("shadyGuy", 33, 26);
+    zone.userData.label = "SUSPICIOUS INDIVIDUAL";
+    cube(1, 1.8, 1, 0x221100, 33, 0.9, 26);
+}
+
+function createZone(id,x,z){
+    const geometry=new THREE.CylinderGeometry(2.5, 2.5, .15, 32);
+    const mesh=new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.18}));
+    mesh.position.set(x,.1,z);
+    mesh.userData={ interaction:id, label:id.toUpperCase() };
+    scene.add(mesh);
+    interactables.push(mesh);
+    return mesh;
+}
+
+function createStreetLights(){
+    for(let x=-100;x<=100;x+=25){ createLamp(x,-9); createLamp(x,9); }
+    for(let z=-100;z<=100;z+=25){ createLamp(-9,z); createLamp(9,z); }
+}
+
+function createLamp(x,z){
+    cube(.25, 5, .25, 0x24272b, x, 2.5, z);
+    cube(1.2, .2, 1.2, 0xd6d8d8, x, 5.1, z);
+}
+
+/* =========================================================
+   CARS (IMPROVED TRAFFIC LOGIC)
+========================================================= */
+const cars=[];
+const lanes = [
+    { axis: 'x', p: -4, dir: 1 }, { axis: 'x', p: 4, dir: -1 },
+    { axis: 'z', p: -4, dir: -1 }, { axis: 'z', p: 4, dir: 1 },
+    { axis: 'x', p: -67, dir: 1 }, { axis: 'x', p: -63, dir: -1 },
+    { axis: 'x', p: 63, dir: 1 }, { axis: 'x', p: 67, dir: -1 },
+    { axis: 'z', p: -67, dir: -1 }, { axis: 'z', p: -63, dir: 1 },
+    { axis: 'z', p: 63, dir: -1 }, { axis: 'z', p: 67, dir: 1 }
+];
+
+function createCars(){
+    for(let i=0;i<24;i++){
+        const lane = lanes[Math.floor(Math.random() * lanes.length)];
+        const isX = lane.axis === 'x';
+        const car = cube(
+            isX ? 4.5 : 2, 1.2, isX ? 2 : 4.5,
+            0x20242a,
+            isX ? Math.random() * 240 - 120 : lane.p,
+            0.7,
+            isX ? lane.p : Math.random() * 240 - 120
+        );
+        car.userData = { speed: 8 + Math.random() * 8, axis: lane.axis, dir: lane.dir };
+        cars.push(car);
+    }
+}
+
+function updateCars(dt){
+    cars.forEach(car => {
+        if(car.userData.axis === 'x') {
+            car.position.x += car.userData.speed * car.userData.dir * dt;
+            if(car.position.x > 120 && car.userData.dir > 0) car.position.x = -120;
+            if(car.position.x < -120 && car.userData.dir < 0) car.position.x = 120;
+        } else {
+            car.position.z += car.userData.speed * car.userData.dir * dt;
+            if(car.position.z > 120 && car.userData.dir > 0) car.position.z = -120;
+            if(car.position.z < -120 && car.userData.dir < 0) car.position.z = 120;
+        }
+    });
+}
+
+/* =========================================================
+   NPCs
+========================================================= */
+const npcs=[];
+function createNPCs(){
+    for(let i=0;i<25;i++){
+        const npc=new THREE.Group();
+        const body=new THREE.Mesh(new THREE.BoxGeometry(1,1.8,.6), material(0x7d8790));
+        body.position.y=1;
+        npc.add(body);
+        const head=new THREE.Mesh(new THREE.BoxGeometry(.7,.7,.7), material(0xc6a98a));
+        head.position.y=2.25;
+        npc.add(head);
+        npc.position.set(Math.random()*170-85, 0, Math.random()*170-85);
+        npc.userData={ speed:1+Math.random()*2, angle:Math.random()*Math.PI*2 };
+        scene.add(npc);
+        npcs.push(npc);
+    }
+}
+
+function updateNPCs(dt){
+    npcs.forEach(npc=>{
+        npc.userData.angle += (Math.random()-.5)*dt;
+        npc.position.x += Math.cos(npc.userData.angle) * npc.userData.speed * dt;
+        npc.position.z += Math.sin(npc.userData.angle) * npc.userData.speed * dt;
+        if(Math.abs(npc.position.x)>105) npc.position.x*=.95;
+        if(Math.abs(npc.position.z)>105) npc.position.z*=.95;
+    });
+}
+
+/* =========================================================
+   PLAYER & CONTROLS
+========================================================= */
+function createPlayer(){
+    player=new THREE.Group();
+    const torso=new THREE.Mesh(new THREE.BoxGeometry(.7,1,.4), material(0x252b31));
+    torso.position.y=.9;
+    player.add(torso);
+    const head=new THREE.Mesh(new THREE.BoxGeometry(.55,.55,.55), material(0xc5a486));
+    head.position.y=1.65;
+    player.add(head);
+    player.position.set(0, 0, -5);
+    scene.add(player);
+    camera.position.set(0, 1.65, 0);
+    player.add(camera);
+}
+
+function lockMouse(){
+    if(document.getElementById("dialogue").style.display !== "block") {
+        document.body.requestPointerLock();
+    }
+}
+
+document.addEventListener("pointerlockchange",()=>{
+    pointerLocked=document.pointerLockElement===document.body;
+});
+
+document.addEventListener("mousemove",(e)=>{
+    if(!pointerLocked) return;
+    yaw-=e.movementX*.0025;
+    pitch-=e.movementY*.0025;
+    pitch=Math.max(-Math.PI/2.1, Math.min(Math.PI/2.1,pitch));
+});
+
+function updateCamera(){
+    player.rotation.y=yaw;
+    camera.rotation.x=pitch;
+}
+
+function isBlocked(position){
+    const px=position.x; const pz=position.z;
+    for(const obj of worldObjects){
+        const box=new THREE.Box3().setFromObject(obj);
+        if(px>box.min.x-.6 && px<box.max.x+.6 && pz>box.min.z-.6 && pz<box.max.z+.6){
+            if(box.max.y>1) return true;
+        }
+    }
+    return false;
+}
+
+function updatePlayer(dt){
+    if(!player || !pointerLocked) return;
+    const direction=new THREE.Vector3();
+    if(keys["KeyW"]) direction.z-=1;
+    if(keys["KeyS"]) direction.z+=1;
+    if(keys["KeyA"]) direction.x-=1;
+    if(keys["KeyD"]) direction.x+=1;
+    if(direction.lengthSq()>0) direction.normalize();
+
+    const speed= (keys["ShiftLeft"] || keys["ShiftRight"]) ? 13 : 7;
+    direction.applyAxisAngle(new THREE.Vector3(0,1,0), yaw);
+    const movement=direction.multiplyScalar(speed*dt);
+
+    const nextX=player.position.clone(); nextX.x+=movement.x;
+    if(!isBlocked(nextX)) player.position.x=nextX.x;
+
+    const nextZ=player.position.clone(); nextZ.z+=movement.z;
+    if(!isBlocked(nextZ)) player.position.z=nextZ.z;
+
+    if(keys["Space"] && playerGrounded){
+        playerVelocityY=8; playerGrounded=false;
+    }
+    playerVelocityY-=22*dt;
+    player.position.y+=playerVelocityY*dt;
+
+    if(player.position.y<=0){
+        player.position.y=0; playerVelocityY=0; playerGrounded=true;
+    }
+}
+
+/* =========================================================
+   INTERACTION
+========================================================= */
+let nearestInteraction=null;
+function findNearestInteraction(){
+    nearestInteraction=null;
+    let nearestDistance=4;
+    interactables.forEach(zone=>{
+        const distance=player.position.distanceTo(zone.position);
+        if(distance<nearestDistance){
+            nearestDistance=distance;
+            nearestInteraction=zone;
+        }
+    });
+
+    const ui=document.getElementById("interact");
+    if(nearestInteraction && document.getElementById("dialogue").style.display !== "block"){
+        ui.style.display="block";
+        ui.textContent="[ E ] " + nearestInteraction.userData.label;
+    }else{
+        ui.style.display="none";
+    }
+}
+
+function interact(){
+    if(!nearestInteraction || document.getElementById("dialogue").style.display === "block") return;
+    const id=nearestInteraction.userData.interaction;
+    handleInteraction(id);
+}
+
+/* =========================================================
+   QUEST SYSTEM & MORALITY
+========================================================= */
+const QUESTS={
+    gotoHQ:{ title:"FIRST DAY", objective:"Report to SwiftDrop HQ." },
+    firstDeliveryPickup:{ title:"FIRST DELIVERY", objective:"Collect the package from dispatch." },
+    firstDelivery:{ title:"FIRST DELIVERY", objective:"Deliver package to Block 7. (Optional: Check alleyway nearby for buyers)" },
+    cafePickup:{ title:"CUSTOMER SERVICE", objective:"Return to HQ." },
+    cafeDelivery:{ title:"CUSTOMER SERVICE", objective:"Deliver the urgent package to the cafe." },
+    alleyChoice:{ title:"THE SHORTCUT", objective:"Return to SwiftDrop HQ." },
+    alleyDelivery:{ title:"THE SHORTCUT", objective:"Deliver the mysterious parcel to the alleyway." },
+    completed:{ title:"SHIFT COMPLETE", objective:"Evaluation pending." }
+};
+
+function setQuest(id){
+    gameState.story.quest=id;
+    const q=QUESTS[id];
+    document.getElementById("questTitle").textContent=q.title;
+    document.getElementById("questObjective").textContent=q.objective;
+    saveSystem.save();
+}
+
+function handleInteraction(id){
+    switch(gameState.story.quest){
+        case "gotoHQ":
+            if(id==="hq"){
+                openDialogue("DISPATCH", "First day? Grab your package and get moving. Time is money.", [
+                    { text:"ACCEPT", action:()=>{ setQuest("firstDeliveryPickup"); closeDialogue(); } }
+                ]);
+            }
+            break;
+
+        case "firstDeliveryPickup":
+            if(id==="hq"){
+                startDelivery("firstDelivery", 90, 250);
+                openDialogue("DISPATCH", "Package loaded. Block 7. Ninety seconds. Don't lose it.", [
+                    { text:"GOT IT", action:closeDialogue }
+                ]);
+            }
+            break;
+
+        case "firstDelivery":
+            if(id==="block7"){
+                gameState.hidden.loyalty += 1;
+                completeDelivery("cafePickup", 250);
+            }
+            if(id==="shadyGuy"){
+                openDialogue("STRANGER", "Psst. Courier. I'll give you $500 for that box right now. Company doesn't have to know.", [
+                    { text:"DEAL ($500)", action:()=>{
+                        gameState.hidden.loyalty -= 2;
+                        gameState.player.money += 500;
+                        completeDelivery("cafePickup", 0);
+                        closeDialogue();
+                    }},
+                    { text:"NO WAY", secondary:true, action:()=>{
+                        gameState.hidden.loyalty += 1;
+                        closeDialogue();
+                    }}
+                ]);
+            }
+            break;
+
+        case "cafePickup":
+            if(id==="hq"){
+                startDelivery("cafeDelivery", 80, 300);
+                let text = "Urgent order. Customer has been waiting.";
+                if(gameState.hidden.loyalty < 0) {
+                    text = "We noticed some irregularities with your last drop. Don't mess this one up. Cafe. Now.";
+                }
+                openDialogue("DISPATCH", text, [{ text:"ON IT", action:closeDialogue }]);
+            }
+            break;
+
+        case "cafeDelivery":
+            if(id==="cafe"){
+                completeDelivery("alleyChoice", 300);
+                setTimeout(()=>openAlleywayChoice(), 700);
+            }
+            break;
+
+        case "alleyChoice":
+            if(id==="hq") openAlleywayChoice();
+            break;
+
+        case "alleyDelivery":
+            if(id==="alley"){
+                openDialogue("YOUR THOUGHTS", "The package feels unnaturally warm. It's humming faintly. You're not supposed to open it.", [
+                    { text:"DELIVER IT BLINDLY", action:()=>{
+                        closeDialogue();
+                        completeDelivery("completed", 400);
+                        evaluateEnding();
+                    }},
+                    { text:"PEEK INSIDE", secondary:true, action:()=>{
+                        gameState.hidden.curiosity += 1;
+                        closeDialogue();
+                        completeDelivery("completed", 0);
+                        evaluateEnding();
+                    }}
+                ]);
+            }
+            break;
+    }
+}
+
+/* =========================================================
+   DELIVERY LOGIC
+========================================================= */
+let deliveryActive=false, deliveryTimer=0, deliveryReward=0, deliveryQuest=null;
+
+function startDelivery(quest, seconds, reward){
+    deliveryActive=true; deliveryTimer=seconds; deliveryReward=reward; deliveryQuest=quest;
+    setQuest(quest);
+}
+
+function updateDelivery(dt){
+    if(!deliveryActive) return;
+    deliveryTimer-=dt;
+    document.getElementById("timer").textContent = "TIME REMAINING: " + Math.max(0,deliveryTimer).toFixed(1)+"s";
+    if(deliveryTimer<=0) deliveryTimer=0;
+}
+
+function completeDelivery(nextQuest, baseReward){
+    deliveryActive=false;
+    document.getElementById("timer").textContent="";
+    
+    let rating = (deliveryTimer>45) ? 5 : (deliveryTimer>25) ? 4.5 : (deliveryTimer>10) ? 4 : 3.5;
+    let reward = (deliveryTimer<=0) ? Math.floor(baseReward*.5) : baseReward;
+
+    gameState.player.money+=reward;
+    gameState.player.deliveries++;
+    gameState.player.ratingSum+=rating;
+    gameState.player.ratingCount++;
+
+    updateHUD();
+    saveSystem.save();
+    setQuest(nextQuest);
+}
+
+function openAlleywayChoice(){
+    openDialogue("DISPATCH", "There's one more package. Off the books. Take it through the alleyway.", [
+        { text:"ACCEPT", action:()=>{
+            gameState.story.alleyAccepted=true;
+            saveSystem.save();
+            closeDialogue();
+            startDelivery("alleyDelivery", 75, 400);
+            openDialogue("DISPATCH", "Destination marked. Whatever you do, don't ask what's inside.", [
+                { text:"DELIVER", action: closeDialogue }
+            ]);
+        }},
+        { text:"DECLINE", secondary:true, action:()=>{
+            closeDialogue();
+            openDialogue("DISPATCH", "Disappointing. Head back to the depot when you're ready to do your job.", [
+                { text:"OK", action:()=>{
+                    closeDialogue();
+                    setQuest("alleyChoice");
+                }}
+            ]);
+        }}
+    ]);
+}
+
+function evaluateEnding() {
+    document.exitPointerLock();
+    const screen = document.getElementById("glitch");
+    const text = screen.querySelector(".glitchText");
+    const sub = screen.querySelector(".glitchSub");
+
+    if (gameState.hidden.curiosity > 0) {
+        text.textContent = "THE LOOP SHATTERS.";
+        sub.textContent = "You peered into the package. You saw the raw code of your own existence. You are no longer an operative. You are awake.";
+        text.style.color = "#4ee1ff";
+    } else if (gameState.hidden.loyalty < 0) {
+        text.textContent = "ACCOUNT TERMINATED.";
+        sub.textContent = "SwiftDrop audit caught your theft. The company enforcers have been dispatched. There is nowhere to run.";
+        text.style.color = "#ff4e4e";
+    } else {
+        text.textContent = "SHIFT COMPLETE. GOOD WORK.";
+        sub.textContent = "You followed orders perfectly. You are an ideal employee. See you tomorrow.";
+        text.style.color = "#4eff4e";
+    }
+    
+    screen.style.display = "flex";
+    saveSystem.reset(); 
+}
+
+/* =========================================================
+   DIALOGUE UI
+========================================================= */
+function openDialogue(name, text, choices){
+    document.exitPointerLock(); 
+    document.getElementById("dialogue").style.display="block";
+    document.getElementById("dialogueName").textContent=name;
+    document.getElementById("dialogueText").textContent=text;
+    const choiceBox=document.getElementById("dialogueChoices");
+    choiceBox.innerHTML="";
+    choices.forEach(choice=>{
+        const btn=document.createElement("button");
+        btn.className="choiceBtn"+(choice.secondary?" secondary":"");
+        btn.textContent=choice.text;
+        btn.onclick=choice.action;
+        choiceBox.appendChild(btn);
+    });
+}
+function closeDialogue(){
+    document.getElementById("dialogue").style.display="none";
+    document.getElementById("gameCanvas").requestPointerLock();
+}
+
+/* =========================================================
+   UI & HUD
+========================================================= */
+function updateHUD(){
+    document.getElementById("money").textContent="$"+gameState.player.money;
+    const rating=gameState.player.ratingCount>0 ? gameState.player.ratingSum/gameState.player.ratingCount : 5;
+    document.getElementById("rating").textContent="DRIVER RATING ★ "+rating.toFixed(2);
+}
+
+function updateProfileModal(){
+    document.getElementById("modalArchetype").textContent=gameState.player.archetype;
+    document.getElementById("modalDeliveries").textContent=gameState.player.deliveries;
+    document.getElementById("modalMoney").textContent="$"+gameState.player.money;
+    const rating=gameState.player.ratingCount ? gameState.player.ratingSum/gameState.player.ratingCount : 5;
+    document.getElementById("modalRating").textContent=rating.toFixed(2);
+}
+
+function drawMinimap(){
+    const canvas=document.getElementById("minimap");
+    const ctx=canvas.getContext("2d");
+    ctx.clearRect(0,0,170,170);
+    ctx.fillStyle="#101317"; ctx.fillRect(0,0,170,170);
+    ctx.strokeStyle="#383f47"; ctx.lineWidth=10;
+    
+    ctx.beginPath(); ctx.moveTo(85,0); ctx.lineTo(85,170); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,85); ctx.lineTo(170,85); ctx.stroke();
+
+    function mapX(x){ return 85+(x/120)*75; }
+    function mapZ(z){ return 85+(z/120)*75; }
+
+    let target=null;
+    switch(gameState.story.quest){
+        case "gotoHQ": case "firstDeliveryPickup": case "cafePickup": case "alleyChoice": target={x:0,z:-14}; break;
+        case "firstDelivery": target={x:45,z:30}; break;
+        case "cafeDelivery": target={x:-55,z:34}; break;
+        case "alleyDelivery": target={x:-33.5,z:-5}; break;
+    }
+
+    if(target){
+        ctx.fillStyle="#ffffff";
+        ctx.beginPath(); ctx.arc(mapX(target.x), mapZ(target.z), 5, 0, Math.PI*2); ctx.fill();
+    }
+
+    if (gameState.story.quest === "firstDelivery") {
+        ctx.fillStyle="#ff8800";
+        ctx.beginPath(); ctx.arc(mapX(33), mapZ(26), 4, 0, Math.PI*2); ctx.fill();
+    }
+
+    ctx.fillStyle="#4ee1ff";
+    ctx.beginPath(); ctx.arc(mapX(player.position.x), mapZ(player.position.z), 4, 0, Math.PI*2); ctx.fill();
+}
+
+/* =========================================================
+   INITIALIZE & LOOP
+========================================================= */
+function init3D(){
+    scene=new THREE.Scene();
+    scene.background=new THREE.Color(0x87919a);
+    scene.fog=new THREE.Fog(0x87919a, 60, 190);
+    camera=new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, .1, 400);
+    
+    renderer=new THREE.WebGLRenderer({ canvas:document.getElementById("gameCanvas"), antialias:true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const ambient=new THREE.HemisphereLight(0xdde6ef, 0x24282c, 1.7);
+    scene.add(ambient);
+    const sun=new THREE.DirectionalLight(0xffffff, 1.2);
+    sun.position.set(50, 100, 40);
+    scene.add(sun);
+
+    createWorld();
+    createPlayer();
+
+    window.addEventListener("resize",resize3D);
+    animate();
+}
+
+function resize3D(){
+    if(!camera || !renderer) return;
+    camera.aspect=window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+}
+
+function animate(){
+    requestAnimationFrame(animate);
+    if(!renderer) return;
+    const dt=Math.min(clock.getDelta(), .05);
+
+    if(document.getElementById("game").style.display==="block"){
+        updatePlayer(dt);
+        updateCamera();
+        updateCars(dt);
+        updateNPCs(dt);
+        updateDelivery(dt);
+        findNearestInteraction();
+        drawMinimap();
+        renderer.render(scene, camera);
+    }
+}
+
+/* =========================================================
+   INPUT & EVENTS
+========================================================= */
+window.addEventListener("keydown",(e)=>{
+    keys[e.code]=true;
+    if(["KeyW","KeyA","KeyS","KeyD","Space","ShiftLeft","ShiftRight"].includes(e.code)){
+        e.preventDefault();
+    }
+    if(e.code==="KeyE" && !e.repeat) interact();
+    
+    if(e.code==="KeyP" && !e.repeat){
+        const modal=document.getElementById("profileModal");
+        if(modal.style.display==="flex"){ modal.style.display="none"; }
+        else{ updateProfileModal(); modal.style.display="flex"; }
+    }
+    if(e.code==="Escape") document.exitPointerLock();
+});
+
+window.addEventListener("keyup",(e)=>{ keys[e.code]=false; });
+
+document.getElementById("startBtn").onclick=beginQuestionnaire;
+document.getElementById("resetBtn").onclick=()=>{
+    if(confirm("Reset all Adam's Delivery progress?")){ saveSystem.reset(); location.reload(); }
+};
+
+document.getElementById("enterGame").onclick=()=>{
+    document.getElementById("profileReveal").style.display="none";
+    document.getElementById("game").style.display="block";
+    document.getElementById("hud").style.display="block";
+    setQuest(gameState.story.quest || "gotoHQ");
+    updateHUD();
+    document.getElementById("gameCanvas").addEventListener("click", lockMouse);
+};
+
+document.getElementById("returnTitle").onclick=()=>{ location.reload(); };
+
+window.addEventListener("load",()=>{
+    setTimeout(()=>{
+        document.getElementById("loading").style.display="none";
+        document.getElementById("titleScreen").style.display="flex";
+        init3D();
+    },700);
+});
+</script>
+
+</body>
+</html>

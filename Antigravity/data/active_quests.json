@@ -1,0 +1,407 @@
+[
+  {
+    "id": "quest-8bb06ccf0d",
+    "name": "Thermal Cheesecake Trays",
+    "pickupId": "cafe",
+    "pickupName": "Velvet Crumb Cafe",
+    "pickupCoords": {
+      "x": -34,
+      "z": -22
+    },
+    "dropId": "block7",
+    "dropLabel": "Block 7 (Apt 14B)",
+    "dropCoords": {
+      "x": 38,
+      "z": 36
+    },
+    "fragile": true,
+    "spicy": false,
+    "condition": 100.0,
+    "basePay": 99,
+    "timeLimit": 95,
+    "complication": {
+      "type": "feed_ping",
+      "label": "Pulse feed rumor: dropoff client offered cash tip for sub-60s sprint",
+      "tip_bounty": 45
+    },
+    "archetypeAffinity": "all",
+    "knowledgeState": 1,
+    "status": "available",
+    "stepCreated": 3,
+    "modifications": []
+  },
+  {
+    "id": "quest-e5d4ebc981",
+    "name": "Thermal Cheesecake Trays",
+    "pickupId": "cafe",
+    "pickupName": "Velvet Crumb Cafe",
+    "pickupCoords": {
+      "x": -34,
+      "z": -22
+    },
+    "dropId": "block7",
+    "dropLabel": "Block 7 (Apt 14B)",
+    "dropCoords": {
+      "x": 38,
+      "z": 36
+    },
+    "fragile": true,
+    "spicy": false,
+    "condition": 100.0,
+    "basePay": 295,
+    "timeLimit": 76,
+    "complication": {
+      "type": "fragile_cargo",
+      "label": "Vibration sensitivity heightened (Careful over curbs)",
+      "fragility_spike": true
+    },
+    "archetypeAffinity": "all",
+    "knowledgeState": 1,
+    "status": "modified",
+    "stepCreated": 0,
+    "modifications": [
+      {
+        "step": 0,
+        "reason": "Surge bounty",
+        "changes": {
+          "basePay": 200
+        },
+        "timestamp": 1795681052.1929262
+      },
+      {
+        "step": 0,
+        "reason": "Customer added priority rush tip (+$35)",
+        "changes": {
+          "basePay": 235
+        },
+        "timestamp": 1795682477.4434128
+      },
+      {
+        "step": 0,
+        "reason": "Dispatch urgent re-route: fast drop requested",
+        "changes": {
+          "timeLimit": 76,
+          "basePay": 260
+        },
+        "timestamp": 1795685499.211135
+      },
+      {
+        "step": 0,
+        "reason": "Customer added priority rush tip (+$35)",
+        "changes": {
+          "basePay": 295
+        },
+        "timestamp": 1796710794.7519534
+      }
+    ],
+    "reason": "Customer added priority rush tip (+$35)"
+  },
+  {
+    "id": "quest-12cf187aec",
+    "name": "Thermal Cheesecake Trays",
+    "pickupId": "cafe",
+    "pickupName": "Velvet Crumb Cafe",
+    "pickupCoords": {
+      "x": -34,
+      "z": -22
+    },
+    "dropId": "pharmacy",
+    "dropLabel": "Crossroads Pharmacy",
+    "dropCoords": {
+      "x": -26,
+      "z": 42
+    },
+    "fragile": true,
+    "spicy": false,
+    "condition": 100.0,
+    "basePay": 189,
+    "timeLimit": 60,
+    "complication": null,
+    "archetypeAffinity": "all",
+    "knowledgeState": 2,
+    "status": "modified",
+    "stepCreated": 1,
+    "modifications": [
+      {
+        "step": 0,
+        "reason": "Customer added priority rush tip (+$35)",
+        "changes": {
+          "basePay": 139
+        },
+        "timestamp": 1795681304.0635893
+      },
+      {
+        "step": 0,
+        "reason": "Dispatch urgent re-route: fast drop requested",
+        "changes": {
+          "timeLimit": 76,
+          "basePay": 164
+        },
+        "timestamp": 1795682554.674983
+      },
+      {
+        "step": 0,
+        "reason": "Cargo thermal integrity fluctuating: handle with care",
+        "changes": {
+          "fragile": true
+        },
+        "timestamp": 1795682587.7466762
+      },
+      {
+        "step": 0,
+        "reason": "Client moved location: updated drop destination",
+        "changes": {
+          "dropId": "pharmacy",
+          "dropLabel": "Crossroads Pharmacy",
+          "dropCoords": {
+            "x": -26,
+            "z": 42
+          }
+        },
+        "timestamp": 1795682874.2587786
+      },
+      {
+        "step": 0,
+        "reason": "Dispatch urgent re-route: fast drop requested",
+        "changes": {
+          "timeLimit": 60,
+          "basePay": 189
+        },
+        "timestamp": 1795685543.7683616
+      },
+      {
+        "step": 0,
+        "reason": "Cargo thermal integrity fluctuating: handle with care",
+        "changes": {
+          "fragile": true
+        },
+        "timestamp": 1795685587.7638998
+      }
+    ],
+    "reason": "Cargo thermal integrity fluctuating: handle with care"
+  },
+  {
+    "id": "quest-c3deb695e9",
+    "name": "Thermal Cheesecake Trays",
+    "pickupId": "cafe",
+    "pickupName": "Velvet Crumb Cafe",
+    "pickupCoords": {
+      "x": -34,
+      "z": -22
+    },
+    "dropId": "pharmacy",
+    "dropLabel": "Crossroads Pharmacy",
+    "dropCoords": {
+      "x": -26,
+      "z": 42
+    },
+    "fragile": true,
+    "spicy": false,
+    "condition": 100.0,
+    "basePay": 175,
+    "timeLimit": 95,
+    "complication": {
+      "type": "fragile_cargo",
+      "label": "Vibration sensitivity heightened (Careful over curbs)",
+      "fragility_spike": true
+    },
+    "archetypeAffinity": "all",
+    "knowledgeState": 1,
+    "status": "modified",
+    "stepCreated": 2,
+    "modifications": [
+      {
+        "step": 0,
+        "reason": "Autonomous PARALLAX route rebalancing",
+        "changes": {
+          "basePay": 175
+        },
+        "timestamp": 1795681770.6769085
+      }
+    ]
+  },
+  {
+    "id": "quest-42084cae09",
+    "name": "Thermal Cheesecake Trays",
+    "pickupId": "cafe",
+    "pickupName": "Velvet Crumb Cafe",
+    "pickupCoords": {
+      "x": -34,
+      "z": -22
+    },
+    "dropId": "block7",
+    "dropLabel": "Block 7 (Apt 14B)",
+    "dropCoords": {
+      "x": 38,
+      "z": 36
+    },
+    "fragile": true,
+    "spicy": false,
+    "condition": 100.0,
+    "basePay": 175,
+    "timeLimit": 95,
+    "complication": {
+      "type": "rival_courier",
+      "label": "Rival SwiftDrop rider spotted taking identical route",
+      "urgency": "high"
+    },
+    "archetypeAffinity": "all",
+    "knowledgeState": 1,
+    "status": "modified",
+    "stepCreated": 2,
+    "modifications": [
+      {
+        "step": 0,
+        "reason": "Autonomous PARALLAX route rebalancing",
+        "changes": {
+          "basePay": 175
+        },
+        "timestamp": 1795681828.829923
+      }
+    ]
+  },
+  {
+    "id": "quest-184866bdf7",
+    "name": "Thermal Cheesecake Trays",
+    "pickupId": "cafe",
+    "pickupName": "Velvet Crumb Cafe",
+    "pickupCoords": {
+      "x": -34,
+      "z": -22
+    },
+    "dropId": "block7",
+    "dropLabel": "Block 7 (Apt 14B)",
+    "dropCoords": {
+      "x": 38,
+      "z": 36
+    },
+    "fragile": true,
+    "spicy": false,
+    "condition": 100.0,
+    "basePay": 175,
+    "timeLimit": 95,
+    "complication": {
+      "type": "rival_courier",
+      "label": "Rival SwiftDrop rider spotted taking identical route",
+      "urgency": "high"
+    },
+    "archetypeAffinity": "all",
+    "knowledgeState": 1,
+    "status": "modified",
+    "stepCreated": 2,
+    "modifications": [
+      {
+        "step": 0,
+        "reason": "Autonomous PARALLAX route rebalancing",
+        "changes": {
+          "basePay": 175
+        },
+        "timestamp": 1795682010.2826455
+      }
+    ]
+  },
+  {
+    "id": "quest-008db4f463",
+    "name": "Thermal Cheesecake Trays",
+    "pickupId": "cafe",
+    "pickupName": "Velvet Crumb Cafe",
+    "pickupCoords": {
+      "x": -34,
+      "z": -22
+    },
+    "dropId": "alley",
+    "dropLabel": "Back Alley (Kaelen)",
+    "dropCoords": {
+      "x": -33,
+      "z": -50
+    },
+    "fragile": true,
+    "spicy": false,
+    "condition": 100.0,
+    "basePay": 110,
+    "timeLimit": 95,
+    "complication": {
+      "type": "feed_ping",
+      "label": "Pulse feed rumor: dropoff client offered cash tip for sub-60s sprint",
+      "tip_bounty": 45
+    },
+    "archetypeAffinity": "all",
+    "knowledgeState": 1,
+    "status": "available",
+    "stepCreated": 38,
+    "modifications": []
+  },
+  {
+    "id": "quest-0f708ce140",
+    "name": "Thermal Cheesecake Trays",
+    "pickupId": "cafe",
+    "pickupName": "Velvet Crumb Cafe",
+    "pickupCoords": {
+      "x": -34,
+      "z": -22
+    },
+    "dropId": "alley",
+    "dropLabel": "Back Alley (Kaelen)",
+    "dropCoords": {
+      "x": -33,
+      "z": -50
+    },
+    "fragile": true,
+    "spicy": false,
+    "condition": 100.0,
+    "basePay": 100,
+    "timeLimit": 95,
+    "complication": {
+      "type": "fragile_cargo",
+      "label": "Vibration sensitivity heightened (Careful over curbs)",
+      "fragility_spike": true
+    },
+    "archetypeAffinity": "all",
+    "knowledgeState": 1,
+    "status": "available",
+    "stepCreated": 49,
+    "modifications": []
+  },
+  {
+    "id": "quest-33b1ff1eb3",
+    "name": "Thermal Cheesecake Trays",
+    "pickupId": "cafe",
+    "pickupName": "Velvet Crumb Cafe",
+    "pickupCoords": {
+      "x": -34,
+      "z": -22
+    },
+    "dropId": "pharmacy",
+    "dropLabel": "Crossroads Pharmacy",
+    "dropCoords": {
+      "x": -26,
+      "z": 42
+    },
+    "fragile": true,
+    "spicy": false,
+    "condition": 100.0,
+    "basePay": 130,
+    "timeLimit": 76,
+    "complication": {
+      "type": "feed_ping",
+      "label": "Pulse feed rumor: dropoff client offered cash tip for sub-60s sprint",
+      "tip_bounty": 45
+    },
+    "archetypeAffinity": "all",
+    "knowledgeState": 1,
+    "status": "modified",
+    "stepCreated": 57,
+    "modifications": [
+      {
+        "step": 0,
+        "reason": "Dispatch urgent re-route: fast drop requested",
+        "changes": {
+          "timeLimit": 76,
+          "basePay": 130
+        },
+        "timestamp": 1795685632.260158
+      }
+    ],
+    "reason": "Dispatch urgent re-route: fast drop requested"
+  }
+]

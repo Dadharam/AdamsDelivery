@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adam's Delivery: V3 Smooth Edition</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#05070a;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:white;
+    user-select:none;
+}
+
+#game{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:none;
+}
+
+canvas{
+    display:block;
+}
+
+/* =========================================================
+   LOADING SCREEN
+========================================================= */
+#loading{
+    position:fixed;
+    inset:0;
+    background:#070a0e;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:9999;
+}
+
+#loading h1{
+    font-size:38px;
+    letter-spacing:8px;
+    font-weight:900;
+    margin-bottom:20px;
+    color:#f5f7fa;
+}
+
+.loader{
+    width:280px;
+    height:4px;
+    background:#1d222a;
+    overflow:hidden;
+    border-radius:2px;
+}
+
+.loader div{
+    width:40%;
+    height:100%;
+    background:#4ee1ff;
+    animation:load 1.2s infinite ease-in-out;
+}
+
+@keyframes load{
+    from{transform:translateX(-100%)}
+    to{transform:translateX(350%)}
+}
+
+/* =========================================================
+   TITLE SCREEN
+========================================================= */
+#titleScreen{
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle at center,#161e29 0%,#090d13 50%,#040507 100%);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:500;
+}
+
+.logo{
+    font-size:64px;
+    font-weight:900;
+    letter-spacing:8px;
+    color:#ffffff;
+    text-shadow:0 0 40px rgba(78,225,255,0.25);
+}
+
+.subtitle{
+    color:#8997a9;
+    margin-top:8px;
+    letter-spacing:5px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.versionBadge{
+    margin-top:14px;
+    font-size:11px;
+    letter-spacing:3px;
+    color:#4ee1ff;
+    background:rgba(78,225,255,0.08);
+    padding:5px 14px;
+    border-radius:20px;
+    border:1px solid rgba(78,225,255,0.25);
+}
+
+.titleButtons{
+    margin-top:45px;
+    display:flex;
+    gap:14px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.mainBtn{
+    padding:14px 28px;
+    background:#f5f7fa;
+    color:#090d13;
+    font-weight:800;
+    letter-spacing:2px;
+    font-size:13px;
+    border-radius:4px;
+    transition:0.18s;
+}
+
+.mainBtn:hover{
+    background:#ffffff;
+    transform:translateY(-2px);
+    box-shadow:0 6px 24px rgba(255,255,255,0.25);
+}
+
+.secondaryBtn{
+    padding:14px 26px;
+    background:#131820;
+    color:#c4ced9;
+    border:1px solid #28313d;
+    font-weight:700;
+    letter-spacing:2px;
+    font-size:12px;
+    border-radius:4px;
+    transition:0.18s;
+}
+
+.secondaryBtn:hover{
+    background:#1c2430;
+    border-color:#3f4d5f;
+    color:#fff;
+    transform:translateY(-2px);
+}
+
+/* =========================================================
+   QUESTIONNAIRE (ARCHETYPE SELECTION)
+========================================================= */
+#questionnaire{
+    position:fixed;
+    inset:0;
+    z-index:600;
+    background:#070a0e;
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+
+.questionBox{
+    width:min(740px,92vw);
+    background:#0e131b;
+    border:1px solid #242c38;
+    padding:40px;
+    box-shadow:0 25px 90px rgba(0,0,0,0.8);
+    border-radius:6px;
+}
+
+.questionTop{
+    color:#6f7e91;
+    font-size:11px;
+    letter-spacing:3px;
+    margin-bottom:12px;
+    font-weight:700;
+}
+
+.questionBox h2{
+    font-size:26px;
+    margin-bottom:28px;
+    line-height:1.4;
+    color:#eef2f6;
+}
+
+.answers{
+    display:grid;
+    gap:10px;
+}
+
+.answer{
+    padding:15px 18px;
+    text-align:left;
+    color:#cfd7e1;
+    background:#141a23;
+    border:1px solid #232c38;
+    border-radius:4px;
+    font-size:14px;
+    transition:0.15s;
+}
+
+.answer:hover{
+    background:#1f2835;
+    border-color:#4ee1ff;
+    color:#ffffff;
+    transform:translateX(5px);
+}
+
+.progress{
+    margin-top:28px;
+    height:3px;
+    background:#1b222c;
+    border-radius:2px;
+    overflow:hidden;
+}
+
+.progress div{
+    height:100%;
+    background:#4ee1ff;
+    transition:0.25s;
+}
+
+/* =========================================================
+   PROFILE REVEAL
+========================================================= */
+#profileReveal{
+    position:fixed;
+    inset:0;
+    background:#06080b;
+    z-index:700;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    flex-direction:column;
+    padding:20px;
+}
+
+.classification{
+    font-size:11px;
+    letter-spacing:5px;
+    color:#707f92;
+    font-weight:700;
+}
+
+.archetype{
+    font-size:54px;
+    font-weight:900;
+    letter-spacing:5px;
+    margin:20px 0;
+    color:#ffffff;
+    text-shadow:0 0 35px rgba(78,225,255,0.4);
+}
+
+.profileSmall{
+    color:#8a99ac;
+    max-width:480px;
+    line-height:1.6;
+    font-size:14px;
+}
+
+#enterGame{
+    margin-top:35px;
+}
+
+/* =========================================================
+   HUD
+========================================================= */
+#hud{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    display:none;
+    z-index:100;
+}
+
+.topLeft{
+    position:absolute;
+    left:25px;
+    top:20px;
+}
+
+.brand{
+    font-weight:900;
+    letter-spacing:3px;
+    font-size:18px;
+    color:#ffffff;
+}
+
+.role{
+    color:#7e8d9f;
+    font-size:11px;
+    margin-top:4px;
+    letter-spacing:1px;
+}
+
+.topRight{
+    position:absolute;
+    right:25px;
+    top:20px;
+    text-align:right;
+}
+
+.money{
+    font-size:24px;
+    font-weight:800;
+    color:#4eff7e;
+    text-shadow:0 2px 10px rgba(0,0,0,0.8);
+}
+
+.rating{
+    color:#cfd8e3;
+    font-size:12px;
+    margin-top:4px;
+    letter-spacing:1px;
+}
+
+.perfPill{
+    display:inline-block;
+    margin-top:6px;
+    font-size:10px;
+    letter-spacing:2px;
+    color:#4ee1ff;
+    background:rgba(10,14,20,0.8);
+    border:1px solid rgba(78,225,255,0.3);
+    padding:3px 9px;
+    border-radius:12px;
+}
+
+.quest{
+    position:absolute;
+    left:25px;
+    top:90px;
+    width:310px;
+    background:rgba(9,13,18,0.88);
+    backdrop-filter:blur(4px);
+    border-left:3px solid #4ee1ff;
+    padding:16px;
+    border-radius:0 6px 6px 0;
+    box-shadow:0 8px 30px rgba(0,0,0,0.6);
+}
+
+.questLabel{
+    color:#738397;
+    font-size:10px;
+    letter-spacing:2px;
+    font-weight:700;
+}
+
+.questTitle{
+    margin-top:5px;
+    font-weight:800;
+    font-size:15px;
+    color:#ffffff;
+}
+
+.questObjective{
+    margin-top:6px;
+    color:#b6c2d0;
+    font-size:13px;
+    line-height:1.45;
+}
+
+.timer{
+    margin-top:8px;
+    font-weight:800;
+    font-size:13px;
+    color:#ffcc4e;
+}
+
+.scooterBadge{
+    margin-top:8px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1px;
+    color:#53e8a4;
+    background:rgba(83,232,164,0.1);
+    padding:4px 8px;
+    border-radius:3px;
+    display:inline-block;
+}
+
+#crosshair{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:16px;
+    height:16px;
+    pointer-events:none;
+}
+
+#crosshair:before,
+#crosshair:after{
+    content:"";
+    position:absolute;
+    background:white;
+    opacity:0.85;
+}
+
+#crosshair:before{
+    width:2px;
+    height:16px;
+    left:7px;
+}
+
+#crosshair:after{
+    width:16px;
+    height:2px;
+    top:7px;
+}
+
+.interact{
+    position:absolute;
+    left:50%;
+    bottom:95px;
+    transform:translateX(-50%);
+    background:rgba(7,10,15,0.92);
+    border:1px solid #4ee1ff;
+    color:#ffffff;
+    padding:10px 20px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:2px;
+    border-radius:4px;
+    display:none;
+    box-shadow:0 0 20px rgba(78,225,255,0.3);
+}
+
+.controls{
+    position:absolute;
+    right:25px;
+    bottom:20px;
+    text-align:right;
+    color:#697788;
+    font-size:11px;
+    line-height:1.8;
+    font-weight:600;
+    letter-spacing:0.5px;
+}
+
+.phoneHudBtn{
+    position:absolute;
+    left:25px;
+    bottom:20px;
+    pointer-events:auto;
+    background:rgba(12,17,24,0.9);
+    border:1px solid #2e3a4a;
+    color:#4ee1ff;
+    padding:10px 16px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+    border-radius:6px;
+    transition:0.18s;
+}
+
+.phoneHudBtn:hover{
+    background:#1c2534;
+    border-color:#4ee1ff;
+    transform:translateY(-2px);
+}
+
+/* =========================================================
+   MINIMAP
+========================================================= */
+#minimap{
+    position:absolute;
+    right:25px;
+    top:90px;
+    width:160px;
+    height:160px;
+    border:1px solid #333e4e;
+    background:rgba(6,9,13,0.85);
+    border-radius:8px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.6);
+}
+
+/* =========================================================
+   DIALOGUE UI
+========================================================= */
+#dialogue{
+    position:fixed;
+    left:50%;
+    bottom:30px;
+    transform:translateX(-50%);
+    width:min(760px,92vw);
+    background:rgba(10,14,20,0.96);
+    border:1px solid #2e3948;
+    padding:22px;
+    border-radius:8px;
+    z-index:300;
+    display:none;
+    pointer-events:auto;
+    box-shadow:0 20px 70px rgba(0,0,0,0.8);
+}
+
+.dialogueName{
+    color:#4ee1ff;
+    font-size:12px;
+    letter-spacing:2px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.dialogueText{
+    color:#d0d9e4;
+    line-height:1.6;
+    font-size:14px;
+    min-height:46px;
+}
+
+.dialogueChoices{
+    display:flex;
+    gap:10px;
+    margin-top:16px;
+    flex-wrap:wrap;
+}
+
+.choiceBtn{
+    padding:10px 18px;
+    background:#e6ebf2;
+    color:#090d13;
+    font-weight:800;
+    border-radius:4px;
+    font-size:12px;
+    letter-spacing:1px;
+    transition:0.15s;
+}
+
+.choiceBtn:hover{
+    background:#ffffff;
+    box-shadow:0 4px 16px rgba(255,255,255,0.3);
+}
+
+.choiceBtn.secondary{
+    background:#171f2a;
+    color:#c4cfdd;
+    border:1px solid #2e3a4b;
+}
+
+.choiceBtn.secondary:hover{
+    background:#222c3c;
+    color:#ffffff;
+}
+
+/* =========================================================
+   DRIVER PROFILE MODAL
+========================================================= */
+#profileModal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:800;
+    pointer-events:auto;
+}
+
+.profileCard{
+    width:min(440px,90vw);
+    background:#0f141d;
+    border:1px solid #283240;
+    border-radius:8px;
+    padding:30px;
+    box-shadow:0 25px 80px rgba(0,0,0,0.9);
+}
+
+.profileCard h2{
+    font-size:24px;
+    color:#ffffff;
+    margin-bottom:18px;
+    letter-spacing:2px;
+}
+
+.profileCard .stat{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid #1c2431;
+    font-size:13px;
+    color:#95a4b7;
+}
+
+.profileCard .stat span:last-child{
+    font-weight:700;
+    color:#e1e8f0;
+}
+
+/* =========================================================
+   SMARTPHONE OS (IN-GAME MOBILE DEVICE)
+========================================================= */
+#phoneOverlay{
+    position:fixed;
+    right:40px;
+    bottom:30px;
+    width:320px;
+    height:540px;
+    background:#080b0f;
+    border:3px solid #2a3444;
+    border-radius:28px;
+    box-shadow:0 20px 80px rgba(0,0,0,0.9),0 0 30px rgba(78,225,255,0.15);
+    z-index:400;
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    pointer-events:auto;
+    animation:slideUp 0.22s ease-out;
+}
+
+@keyframes slideUp{
+    from{transform:translateY(60px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+
+.phoneStatusBar{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 16px;
+    font-size:11px;
+    font-weight:700;
+    color:#8694a5;
+    background:#0f151e;
+    border-bottom:1px solid #1e2634;
+}
+
+.phoneHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 14px;
+    background:#121822;
+    border-bottom:1px solid #222c3c;
+}
+
+.phoneHeader button{
+    background:none;
+    color:#4ee1ff;
+    font-size:12px;
+    font-weight:700;
+}
+
+.phoneHeaderTitle{
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:#ffffff;
+}
+
+.phoneScreen{
+    flex:1;
+    overflow-y:auto;
+    padding:12px;
+}
+
+.appGrid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    padding:14px 4px;
+    text-align:center;
+}
+
+.appTile{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    cursor:pointer;
+    transition:0.15s;
+}
+
+.appTile:hover{
+    transform:scale(1.08);
+}
+
+.appIcon{
+    width:50px;
+    height:50px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.5);
+}
+
+.appLabel{
+    font-size:11px;
+    font-weight:600;
+    color:#c4cfdd;
+}
+
+.msgItem{
+    background:#121822;
+    border:1px solid #202a3a;
+    padding:10px 12px;
+    border-radius:8px;
+    margin-bottom:8px;
+    cursor:pointer;
+}
+
+.msgFrom{
+    font-weight:800;
+    font-size:12px;
+    color:#4ee1ff;
+    margin-bottom:3px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.msgText{
+    font-size:12px;
+    color:#a8b6c8;
+    line-height:1.4;
+}
+
+/* =========================================================
+   ENDING SCREEN
+========================================================= */
+#glitch{
+    position:fixed;
+    inset:0;
+    z-index:9000;
+    display:none;
+    background:#040609;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    padding:30px;
+}
+
+.glitchText{
+    font-size:42px;
+    font-weight:900;
+    letter-spacing:5px;
+    margin-bottom:18px;
+}
+
+.glitchSub{
+    color:#92a1b3;
+    max-width:580px;
+    line-height:1.65;
+    font-size:15px;
+    margin-bottom:30px;
+}
+
+.errorScreen{
+    position:fixed;
+    inset:0;
+    background:#070202;
+    color:#ff7a7a;
+    z-index:99999;
+    display:none;
+    padding:30px;
+    font-family:monospace;
+    white-space:pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+    <h1>SWIFTDROP</h1>
+    <div class="loader"><div></div></div>
+</div>
+
+<!-- TITLE SCREEN -->
+<div id="titleScreen">
+    <div class="logo">ADAM'S DELIVERY</div>
+    <div class="subtitle">SWIFTDROP // URBAN COURIER NETWORK</div>
+    <div class="versionBadge">V3 EXTENDED SHIFT // BUTTER-SMOOTH EDITION</div>
+
+    <div class="titleButtons">
+        <button class="mainBtn" id="startBtn">START SHIFT</button>
+        <button class="secondaryBtn" id="resetBtn">RESET ALL DATA</button>
+    </div>
+</div>
+
+<!-- ONBOARDING QUESTIONNAIRE -->
+<div id="questionnaire">
+    <div class="questionBox">
+        <div class="questionTop" id="questionNumber">DRIVER OPTIMIZATION PROFILE // 01</div>
+        <h2 id="questionText"></h2>
+        <div class="answers" id="answers"></div>
+        <div class="progress"><div id="progressBar"></div></div>
+    </div>
+</div>
+
+<!-- PROFILE REVEAL -->
+<div id="profileReveal">
+    <div class="classification">SWIFTDROP DRIVER PROFILE CLASSIFICATION</div>
+    <div class="archetype" id="archetypeText">THE CALCULATOR</div>
+    <div class="profileSmall">
+        Route algorithm and driver profile assigned.<br>
+        Your urban delivery shift is now initialized.
+    </div>
+    <button class="mainBtn" id="enterGame">ENTER SHIFT</button>
+</div>
+
+<!-- 3D VIEWPORT -->
+<div id="game">
+    <canvas id="gameCanvas"></canvas>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+    <div class="topLeft">
+        <div class="brand">SWIFTDROP</div>
+        <div class="role">URBAN COURIER // ACT 1</div>
+    </div>
+
+    <div class="topRight">
+        <div class="money" id="money">$45</div>
+        <div class="rating" id="rating">DRIVER RATING ★ 5.00</div>
+        <div><span class="perfPill" id="perfPill">60 FPS • SMOOTH</span></div>
+    </div>
+
+    <div class="quest">
+        <div class="questLabel">ACTIVE DISPATCH</div>
+        <div class="questTitle" id="questTitle">REPORT TO HQ</div>
+        <div class="questObjective" id="questObjective">Clock in at SwiftDrop Headquarters desk.</div>
+        <div class="timer" id="timer"></div>
+        <div class="scooterBadge" id="scooterBadge">ON FOOT • [F] MOUNT SCOOTER</div>
+    </div>
+
+    <canvas id="minimap" width="160" height="160"></canvas>
+
+    <div id="crosshair"></div>
+    <div class="interact" id="interact">[ E ] INTERACT</div>
+
+    <button class="phoneHudBtn" id="phoneHudBtn">📱 SWIFTDROP OS [TAB]</button>
+
+    <div class="controls">
+        WASD — MOVE / RIDE<br>
+        SHIFT — SPRINT &nbsp;|&nbsp; SPACE — JUMP / BRAKE<br>
+        F — MOUNT / DISMOUNT SCOOTER<br>
+        H — TOGGLE HEADLIGHT<br>
+        E — INTERACT &nbsp;|&nbsp; TAB / M — PHONE<br>
+        P — DRIVER CARD &nbsp;|&nbsp; N — AUDIO MUTE
+    </div>
+</div>
+
+<!-- SMARTPHONE OS -->
+<div id="phoneOverlay">
+    <div class="phoneStatusBar">
+        <span id="phoneClock">16:42</span>
+        <span>SWIFTDROP OS</span>
+        <span>5G ●●●</span>
+    </div>
+    <div class="phoneHeader">
+        <button id="phoneBackBtn">◀ HOME</button>
+        <span class="phoneHeaderTitle" id="phoneHeaderTitle">SWIFTDROP MOBILE</span>
+        <button id="phoneCloseBtn">✕</button>
+    </div>
+    <div class="phoneScreen" id="phoneScreen"></div>
+</div>
+
+<!-- DIALOGUE MODAL -->
+<div id="dialogue">
+    <div class="dialogueName" id="dialogueName">DISPATCH</div>
+    <div class="dialogueText" id="dialogueText"></div>
+    <div class="dialogueChoices" id="dialogueChoices"></div>
+</div>
+
+<!-- DRIVER PROFILE CARD -->
+<div id="profileModal">
+    <div class="profileCard">
+        <div class="questionTop">SWIFTDROP DRIVER CARD</div>
+        <h2 id="modalArchetype">THE CALCULATOR</h2>
+        <div class="stat"><span>Completed Deliveries</span><span id="modalDeliveries">0</span></div>
+        <div class="stat"><span>Cash Balance</span><span id="modalMoney">$45</span></div>
+        <div class="stat"><span>Driver Rating</span><span id="modalRating">5.00 ★</span></div>
+        <div class="stat"><span>Vehicle</span><span>SwiftDrop Commuter Scooter</span></div>
+        <div class="stat"><span>Shift Contract</span><span>Act I — City Core</span></div>
+        <button class="secondaryBtn" id="closeProfileBtn" style="margin-top:20px; width:100%;">CLOSE [P]</button>
+    </div>
+</div>
+
+<!-- ENDING / GLITCH RESOLUTION SCREEN -->
+<div id="glitch">
+    <div class="glitchText" id="glitchHeading">SHIFT RESOLVED</div>
+    <div class="glitchSub" id="glitchSub">Outcome recorded.</div>
+    <button class="mainBtn" id="returnTitle">NEW SHIFT</button>
+</div>
+
+<div class="errorScreen" id="errorScreen"></div>
+
+<!-- Three.js (Attempts local path first, falls back to CDN gracefully) -->
+<script src="./Antigravity/static/vendor/three.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';"></script>
+
+<script>
+"use strict";
+
+/* =========================================================
+   ERROR HANDLING
+========================================================= */
+window.onerror = function(message, source, line, column, error){
+    const scr = document.getElementById("errorScreen");
+    if(scr){
+        scr.style.display = "block";
+        scr.textContent = "GAME ERROR\n\n" + message + "\nLine: " + line + "\nColumn: " + column;
+    }
+};
+
+/* =========================================================
+   PROCEDURAL WEB AUDIO SYNTHESIZER (ZERO ASSET LAG)
+========================================================= */
+const soundFx = (function(){
+    let ctx = null;
+    let muted = false;
+
+    function getCtx(){
+        if(!ctx){
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if(AudioCtx) ctx = new AudioCtx();
+        }
+        if(ctx && ctx.state === "suspended") ctx.resume();
+        return ctx;
+    }
+
+    function tone(freq, type, duration, gainLevel = 0.12){
+        if(muted) return;
+        const ac = getCtx();
+        if(!ac) return;
+        try{
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, ac.currentTime);
+            gain.gain.setValueAtTime(gainLevel, ac.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start();
+            osc.stop(ac.currentTime + duration);
+        }catch(e){}
+    }
+
+    return {
+        click(){ tone(800, "sine", 0.04, 0.08); },
+        deliver(){
+            tone(523.25, "triangle", 0.12, 0.15);
+            setTimeout(()=> tone(659.25, "triangle", 0.14, 0.15), 100);
+            setTimeout(()=> tone(783.99, "triangle", 0.22, 0.18), 200);
+        },
+        phoneMsg(){
+            tone(900, "sine", 0.08, 0.1);
+            setTimeout(()=> tone(1200, "sine", 0.12, 0.1), 80);
+        },
+        scooterThrottle(){ tone(130, "sawtooth", 0.08, 0.03); },
+        toggleMute(){
+            muted = !muted;
+            return muted;
+        },
+        isMuted(){ return muted; }
+    };
+})();
+
+/* =========================================================
+   SAVE SYSTEM (LOCALSTORAGE STANDALONE)
+========================================================= */
+const saveSystem = {
+    KEY: "ADAMS_DELIVERY_V3_SMOOTH",
+
+    defaultData(){
+        return {
+            player: { money: 45, deliveries: 0, ratingSum: 25, ratingCount: 5, archetype: "THE CALCULATOR" },
+            scooter: { x: 5, z: -12, yaw: 0, speed: 0, mounted: false, headlight: true },
+            story: { act: 1, quest: "gotoHQ", alleyAccepted: false, alleyCompleted: false, curiosity: 0, loyalty: 0 },
+            phone: {
+                unread: 2,
+                messages: [
+                    { from: "Mara (SwiftDrop Dispatch)", text: "Shift is live Adam. Report to dispatch desk immediately.", time: "16:15" },
+                    { from: "Maya", text: "Saw you grabbing coffee earlier! Ride safe today on that scooter.", time: "16:20" },
+                    { from: "Mr. Vance (Landlord)", text: "Friendly reminder: Monthly rent ($400) is due Friday.", time: "15:40" }
+                ]
+            }
+        };
+    },
+
+    load(){
+        try{
+            const raw = localStorage.getItem(this.KEY);
+            if(!raw) return this.defaultData();
+            return Object.assign(this.defaultData(), JSON.parse(raw));
+        }catch(e){
+            return this.defaultData();
+        }
+    },
+
+    save(){
+        localStorage.setItem(this.KEY, JSON.stringify(gameState));
+    },
+
+    reset(){
+        localStorage.removeItem(this.KEY);
+    }
+};
+
+let gameState = saveSystem.load();
+
+/* =========================================================
+   ONBOARDING QUESTIONNAIRE
+========================================================= */
+const questions = [
+    {
+        text: "You have one hour before an urgent corporate deadline. What is your priority?",
+        answers: [
+            ["Calculate the optimal route and execute with zero variance.", { calculator: 3 }],
+            ["Gun the throttle and take risky shortcuts nobody else attempts.", { athletic: 3 }],
+            ["Improvise a clever bypass using local alleyways.", { spice: 3 }],
+            ["Identify which delivery yields the highest financial bonus.", { money: 3 }],
+            ["Take charge of the entire dispatch schedule yourself.", { oil: 3 }],
+            ["Follow company safety protocol to guarantee 100% completion.", { iron: 3 }]
+        ]
+    },
+    {
+        text: "A stranger in the back alley offers you an off-the-books drop.",
+        answers: [
+            ["Analyze the probability of detection vs reward.", { calculator: 3 }],
+            ["Accept on the spot. You can outrun whatever happens.", { athletic: 3 }],
+            ["Inquire about the contents until you uncover their motive.", { spice: 3 }],
+            ["Negotiate for triple cash up front.", { money: 3 }],
+            ["Take the package if it gives you leverage over them.", { oil: 3 }],
+            ["Decline immediately and report the contact to dispatch.", { iron: 3 }]
+        ]
+    },
+    {
+        text: "You discover an unattended sealed container marked 'SECTOR 0'.",
+        answers: [
+            ["Log coordinates and analyze the barcode structure.", { calculator: 3 }],
+            ["Crack the seal immediately to see what's inside.", { spice: 3 }],
+            ["Check its market value on encrypted street exchanges.", { money: 3 }],
+            ["Secure it on your scooter rack before anyone else claims it.", { oil: 3 }],
+            ["Leave it undisturbed and proceed with your assigned shift.", { iron: 3 }]
+        ]
+    },
+    {
+        text: "Your scooter's firmware glitches and displays strange coordinate logs.",
+        answers: [
+            ["Inspect the memory addresses and reconstruct the anomaly.", { calculator: 3 }],
+            ["Ignore the error screen and keep driving at full speed.", { athletic: 3 }],
+            ["Investigate the anomalous coordinates across town.", { spice: 3 }],
+            ["Sell the glitch telemetry to third-party databrokers.", { money: 3 }],
+            ["Reboot the terminal to maintain strict operational integrity.", { iron: 3 }]
+        ]
+    }
+];
+
+let questionnaireScores = { calculator:0, athletic:0, spice:0, money:0, oil:0, iron:0 };
+let currentQuestion = 0;
+
+function beginQuestionnaire(){
+    soundFx.click();
+    document.getElementById("titleScreen").style.display = "none";
+    document.getElementById("questionnaire").style.display = "flex";
+    currentQuestion = 0;
+    questionnaireScores = { calculator:0, athletic:0, spice:0, money:0, oil:0, iron:0 };
+    renderQuestion();
+}
+
+function renderQuestion(){
+    const q = questions[currentQuestion];
+    document.getElementById("questionNumber").textContent = "DRIVER OPTIMIZATION PROFILE // " + String(currentQuestion+1).padStart(2,"0");
+    document.getElementById("questionText").textContent = q.text;
+    const ansBox = document.getElementById("answers");
+    ansBox.innerHTML = "";
+
+    q.answers.forEach(a => {
+        const btn = document.createElement("button");
+        btn.className = "answer";
+        btn.textContent = a[0];
+        btn.onclick = () => {
+            soundFx.click();
+            const score = a[1];
+            Object.keys(score).forEach(k => questionnaireScores[k] += score[k]);
+            currentQuestion++;
+            if(currentQuestion >= questions.length){
+                finishQuestionnaire();
+            } else {
+                renderQuestion();
+            }
+        };
+        ansBox.appendChild(btn);
+    });
+
+    document.getElementById("progressBar").style.width = (currentQuestion / questions.length * 100) + "%";
+}
+
+function finishQuestionnaire(){
+    let best = "calculator";
+    let highest = -Infinity;
+    Object.keys(questionnaireScores).forEach(k => {
+        if(questionnaireScores[k] > highest){
+            highest = questionnaireScores[k];
+            best = k;
+        }
+    });
+
+    const archetypes = {
+        calculator: "THE CALCULATOR",
+        athletic: "THE ATHLETIC HEIST",
+        spice: "SPICE BOMB",
+        money: "MONEY GOD",
+        oil: "OIL TYCOON",
+        iron: "IRON BODY"
+    };
+
+    gameState.player.archetype = archetypes[best];
+    saveSystem.save();
+
+    document.getElementById("questionnaire").style.display = "none";
+    document.getElementById("archetypeText").textContent = archetypes[best];
+    document.getElementById("profileReveal").style.display = "flex";
+}
+
+/* =========================================================
+   3D ENGINE & SCENE (BUTTER-SMOOTH V2 RENDERING PIPELINE)
+========================================================= */
+let scene, camera, renderer, player;
+let scooterMesh, scooterHeadlight;
+let playerVelocityY = 0, playerGrounded = true, yaw = 0, pitch = 0;
+let keys = {};
+const clock = new THREE.Clock();
+
+const worldColliders = [];
+const interactables = [];
+const WORLD_SIZE = 260;
+
+// Shared Lambert Material Cache (10x faster than StandardMaterial, 0 lag!)
+const matCache = {};
+function getMat(color, emissive = 0x000000){
+    const key = color + "_" + emissive;
+    if(matCache[key]) return matCache[key];
+    const m = new THREE.MeshLambertMaterial({ color: color, emissive: emissive });
+    matCache[key] = m;
+    return m;
+}
+
+function addCube(w, h, d, color, x, y, z, addCollider = true){
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), getMat(color));
+    mesh.position.set(x, y, z);
+    scene.add(mesh);
+    if(addCollider){
+        worldColliders.push({ minX: x - w/2, maxX: x + w/2, minZ: z - d/2, maxZ: z + d/2 });
+    }
+    return mesh;
+}
+
+function createZone(id, label, x, z){
+    const cyl = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.4, 2.4, 0.15, 24),
+        new THREE.MeshBasicMaterial({ color: 0x4ee1ff, transparent: true, opacity: 0.28 })
+    );
+    cyl.position.set(x, 0.1, z);
+    cyl.userData = { interaction: id, label: label };
+    scene.add(cyl);
+    interactables.push(cyl);
+    return cyl;
+}
+
+function createWorld(){
+    // Ground
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(WORLD_SIZE, WORLD_SIZE), getMat(0x2d343c));
+    ground.rotation.x = -Math.PI / 2;
+    scene.add(ground);
+
+    // Main Roads
+    createRoad(0, 0, WORLD_SIZE, 16);
+    createRoad(0, 0, 16, WORLD_SIZE);
+    createRoad(-70, 0, 12, WORLD_SIZE);
+    createRoad(70, 0, 12, WORLD_SIZE);
+    createRoad(0, -70, WORLD_SIZE, 12);
+    createRoad(0, 70, WORLD_SIZE, 12);
+
+    // City Blocks (Buildings)
+    const blocks = [
+        [-42, -42], [42, -42], [-42, 42], [42, 42],
+        [-90, -42], [90, -42], [-90, 42], [90, 42],
+        [-42, -90], [42, -90], [-42, 90], [42, 90]
+    ];
+
+    const colors = [0x434c56, 0x4f5862, 0x3d434c, 0x5a636e, 0x383e46];
+
+    blocks.forEach(([bx, bz]) => {
+        for(let i = 0; i < 4; i++){
+            const ox = (i % 2 === 0 ? -12 : 12) + (Math.random()*4 - 2);
+            const oz = (i < 2 ? -12 : 12) + (Math.random()*4 - 2);
+            const w = 12 + Math.random()*6;
+            const d = 12 + Math.random()*6;
+            const h = 8 + Math.random()*22;
+            const c = colors[Math.floor(Math.random()*colors.length)];
+            addCube(w, h, d, c, bx + ox, h/2, bz + oz);
+        }
+    });
+
+    // SwiftDrop HQ
+    const hq = addCube(28, 10, 22, 0x222b35, 0, 5, -28);
+    const sign = addCube(18, 2.5, 0.4, 0xf0f4f8, 0, 8, -16.8, false);
+    createZone("hq", "SWIFTDROP DISPATCH DESK", 0, -14);
+
+    // Cafe Saffron
+    addCube(18, 7, 16, 0x45382e, -55, 3.5, 45);
+    createZone("cafe", "CAFE SAFFRON PICKUP", -55, 34);
+
+    // Block 7 Residential
+    addCube(22, 8, 20, 0x38322e, 45, 4, 42);
+    createZone("block7", "BLOCK 7 RESIDENTIAL", 45, 30);
+
+    // Alleyway (Whistleblower & Shady drop)
+    addCube(8, 7, 36, 0x24282e, -45, 3.5, -5);
+    addCube(8, 7, 36, 0x24282e, -22, 3.5, -5);
+    createZone("alley", "ALLEYWAY DROP POINT", -33.5, -5);
+
+    // Shady Buyer
+    addCube(1, 1.8, 1, 0x11161d, 33, 0.9, 26, false);
+    createZone("shadyGuy", "SUSPICIOUS CONTACT", 33, 26);
+
+    createStreetLamps();
+    createScooter();
+    createTraffic();
+    createNPCs();
+}
+
+function createRoad(x, z, w, d){
+    const road = new THREE.Mesh(new THREE.BoxGeometry(w, 0.04, d), getMat(0x16181b));
+    road.position.set(x, 0.02, z);
+    scene.add(road);
+}
+
+function createStreetLamps(){
+    for(let x = -100; x <= 100; x += 25){
+        addCube(0.2, 5, 0.2, 0x1b2027, x, 2.5, -9, false);
+        addCube(1.2, 0.2, 0.5, 0xfff0d0, x, 5.1, -9, false);
+        addCube(0.2, 5, 0.2, 0x1b2027, x, 2.5, 9, false);
+        addCube(1.2, 0.2, 0.5, 0xfff0d0, x, 5.1, 9, false);
+    }
+}
+
+/* =========================================================
+   SCOOTER ENTITY (MOUNTABLE [F] WITH HEADLIGHT [H])
+========================================================= */
+function createScooter(){
+    scooterMesh = new THREE.Group();
+
+    // Deck / Chassis
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.12, 1.7), getMat(0x20262e));
+    deck.position.y = 0.25;
+    scooterMesh.add(deck);
+
+    // Wheels
+    const frontWheel = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.14, 16), getMat(0x111316));
+    frontWheel.rotation.z = Math.PI / 2;
+    frontWheel.position.set(0, 0.2, -0.85);
+    scooterMesh.add(frontWheel);
+
+    const rearWheel = frontWheel.clone();
+    rearWheel.position.set(0, 0.2, 0.85);
+    scooterMesh.add(rearWheel);
+
+    // Steering Column & Handlebars
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.1, 8), getMat(0x4ee1ff));
+    stem.position.set(0, 0.8, -0.75);
+    stem.rotation.x = 0.15;
+    scooterMesh.add(stem);
+
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.05, 0.05), getMat(0x2a323d));
+    bar.position.set(0, 1.35, -0.85);
+    scooterMesh.add(bar);
+
+    // SwiftDrop Delivery Cargo Box on back
+    const cargo = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.45, 0.52), getMat(0xf6bd60));
+    cargo.position.set(0, 0.58, 0.55);
+    scooterMesh.add(cargo);
+
+    // Headlight Spot
+    scooterHeadlight = new THREE.SpotLight(0xfffae0, 2.0, 35, Math.PI / 5, 0.4);
+    scooterHeadlight.position.set(0, 1.2, -0.9);
+    scooterHeadlight.target.position.set(0, 0.2, -8);
+    scooterMesh.add(scooterHeadlight);
+    scooterMesh.add(scooterHeadlight.target);
+
+    // Initial position near SwiftDrop HQ
+    scooterMesh.position.set(gameState.scooter.x, 0, gameState.scooter.z);
+    scooterMesh.rotation.y = gameState.scooter.yaw;
+    scene.add(scooterMesh);
+}
+
+/* =========================================================
+   TRAFFIC CARS & CITIZENS
+========================================================= */
+const cars = [];
+const lanes = [
+    { axis:'x', p:-4, dir:1 }, { axis:'x', p:4, dir:-1 },
+    { axis:'z', p:-4, dir:-1 }, { axis:'z', p:4, dir:1 },
+    { axis:'x', p:-72, dir:1 }, { axis:'x', p:72, dir:-1 }
+];
+
+function createTraffic(){
+    for(let i = 0; i < 18; i++){
+        const lane = lanes[Math.floor(Math.random() * lanes.length)];
+        const isX = lane.axis === 'x';
+        const car = addCube(
+            isX ? 4.2 : 2.0, 1.1, isX ? 2.0 : 4.2,
+            0x1d222a,
+            isX ? Math.random()*240 - 120 : lane.p,
+            0.6,
+            isX ? lane.p : Math.random()*240 - 120,
+            false
+        );
+        car.userData = { speed: 8 + Math.random()*8, axis: lane.axis, dir: lane.dir };
+        cars.push(car);
+    }
+}
+
+function updateTraffic(dt){
+    cars.forEach(car => {
+        if(car.userData.axis === 'x'){
+            car.position.x += car.userData.speed * car.userData.dir * dt;
+            if(car.position.x > 120 && car.userData.dir > 0) car.position.x = -120;
+            if(car.position.x < -120 && car.userData.dir < 0) car.position.x = 120;
+        } else {
+            car.position.z += car.userData.speed * car.userData.dir * dt;
+            if(car.position.z > 120 && car.userData.dir > 0) car.position.z = -120;
+            if(car.position.z < -120 && car.userData.dir < 0) car.position.z = 120;
+        }
+    });
+}
+
+const npcs = [];
+function createNPCs(){
+    for(let i = 0; i < 20; i++){
+        const npc = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.6, 0.5), getMat(0x5a6572));
+        body.position.y = 0.9;
+        npc.add(body);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.55), getMat(0xbba288));
+        head.position.y = 1.95;
+        npc.add(head);
+        npc.position.set(Math.random()*160 - 80, 0, Math.random()*160 - 80);
+        npc.userData = { speed: 1.2 + Math.random()*1.5, angle: Math.random()*Math.PI*2 };
+        scene.add(npc);
+        npcs.push(npc);
+    }
+}
+
+function updateNPCs(dt){
+    npcs.forEach(npc => {
+        npc.position.x += Math.cos(npc.userData.angle) * npc.userData.speed * dt;
+        npc.position.z += Math.sin(npc.userData.angle) * npc.userData.speed * dt;
+        if(Math.abs(npc.position.x) > 85 || Math.abs(npc.position.z) > 85 || Math.random() < 0.01){
+            npc.userData.angle = Math.random() * Math.PI * 2;
+        }
+    });
+}
+
+/* =========================================================
+   PLAYER CONTROLLER (WALK + SCOOTER RIDING)
+========================================================= */
+function createPlayer(){
+    player = new THREE.Group();
+    player.position.set(0, 0, -8);
+    scene.add(player);
+}
+
+function isBlocked(x, z, pad = 0.65){
+    if(Math.abs(x) > WORLD_SIZE/2 - 4 || Math.abs(z) > WORLD_SIZE/2 - 4) return true;
+    for(let i = 0; i < worldColliders.length; i++){
+        const c = worldColliders[i];
+        if(x > c.minX - pad && x < c.maxX + pad && z > c.minZ - pad && z < c.maxZ + pad) return true;
+    }
+    return false;
+}
+
+function updatePlayer(dt){
+    const uiBlocked = document.getElementById("dialogue").style.display === "block" ||
+                      document.getElementById("phoneOverlay").style.display === "flex" ||
+                      document.getElementById("profileModal").style.display === "flex";
+
+    if(uiBlocked) return;
+
+    if(gameState.scooter.mounted){
+        // --- Scooter Riding Physics ---
+        let throttle = 0;
+        let steer = 0;
+        if(keys["KeyW"]) throttle += 1;
+        if(keys["KeyS"]) throttle -= 0.6;
+        if(keys["KeyA"]) steer += 1;
+        if(keys["KeyD"]) steer -= 1;
+
+        if(keys["Space"]){
+            gameState.scooter.speed *= Math.max(0, 1 - dt * 6);
+        } else if(throttle !== 0){
+            soundFx.scooterThrottle();
+            const topSpeed = keys["ShiftLeft"] ? 22 : 14;
+            gameState.scooter.speed += throttle * 18 * dt;
+            gameState.scooter.speed = Math.max(-6, Math.min(topSpeed, gameState.scooter.speed));
+        } else {
+            gameState.scooter.speed *= Math.max(0, 1 - dt * 2.5);
+        }
+
+        if(Math.abs(gameState.scooter.speed) > 0.1){
+            gameState.scooter.yaw += steer * 2.2 * dt * (gameState.scooter.speed > 0 ? 1 : -1);
+        }
+
+        const moveDist = gameState.scooter.speed * dt;
+        const nextX = scooterMesh.position.x - Math.sin(gameState.scooter.yaw) * moveDist;
+        const nextZ = scooterMesh.position.z - Math.cos(gameState.scooter.yaw) * moveDist;
+
+        if(!isBlocked(nextX, nextZ, 0.75)){
+            scooterMesh.position.x = nextX;
+            scooterMesh.position.z = nextZ;
+        } else {
+            gameState.scooter.speed = -gameState.scooter.speed * 0.3;
+        }
+
+        scooterMesh.rotation.y = gameState.scooter.yaw;
+        player.position.copy(scooterMesh.position);
+
+        // Keep camera matched behind scooter
+        camera.position.set(
+            scooterMesh.position.x + Math.sin(gameState.scooter.yaw) * 4.2,
+            2.4,
+            scooterMesh.position.z + Math.cos(gameState.scooter.yaw) * 4.2
+        );
+        camera.lookAt(scooterMesh.position.x, 1.4, scooterMesh.position.z);
+
+    } else {
+        // --- On Foot Walking Physics ---
+        let moveX = 0, moveZ = 0;
+        if(keys["KeyW"]) moveZ -= 1;
+        if(keys["KeyS"]) moveZ += 1;
+        if(keys["KeyA"]) moveX -= 1;
+        if(keys["KeyD"]) moveX += 1;
+
+        const len = Math.hypot(moveX, moveZ);
+        if(len > 0){
+            moveX /= len;
+            moveZ /= len;
+            const speed = keys["ShiftLeft"] ? 8.5 : 4.5;
+            const forwardX = -Math.sin(yaw);
+            const forwardZ = -Math.cos(yaw);
+            const rightX = Math.cos(yaw);
+            const rightZ = -Math.sin(yaw);
+
+            const dx = (forwardX * -moveZ + rightX * moveX) * speed * dt;
+            const dz = (forwardZ * -moveZ + rightZ * moveX) * speed * dt;
+
+            if(!isBlocked(player.position.x + dx, player.position.z)){
+                player.position.x += dx;
+            }
+            if(!isBlocked(player.position.x, player.position.z + dz)){
+                player.position.z += dz;
+            }
+        }
+
+        // Jump & Gravity
+        if(keys["Space"] && playerGrounded){
+            playerVelocityY = 6.0;
+            playerGrounded = false;
+        }
+        playerVelocityY -= 18 * dt;
+        player.position.y += playerVelocityY * dt;
+        if(player.position.y <= 0){
+            player.position.y = 0;
+            playerVelocityY = 0;
+            playerGrounded = true;
+        }
+
+        camera.position.set(player.position.x, player.position.y + 1.7, player.position.z);
+        const lookDir = new THREE.Vector3(
+            -Math.sin(yaw) * Math.cos(pitch),
+            Math.sin(pitch),
+            -Math.cos(yaw) * Math.cos(pitch)
+        );
+        camera.lookAt(camera.position.clone().add(lookDir));
+    }
+}
+
+/* =========================================================
+   INTERACTION & QUEST PROGRESSION
+========================================================= */
+let deliveryTimer = 0;
+let baseReward = 50;
+
+function setQuest(q){
+    gameState.story.quest = q;
+    saveSystem.save();
+    const t = document.getElementById("questTitle");
+    const o = document.getElementById("questObjective");
+    const tm = document.getElementById("timer");
+
+    switch(q){
+        case "gotoHQ":
+            t.textContent = "CLOCK IN // SWIFTDROP HQ";
+            o.textContent = "Head to the SwiftDrop dispatch desk [E] to receive your daily manifest.";
+            tm.textContent = "";
+            break;
+        case "firstDeliveryPickup":
+            t.textContent = "PICKUP ORDER // DISPATCH DESK";
+            o.textContent = "Collect courier parcel #1404 from dispatch desk.";
+            tm.textContent = "";
+            break;
+        case "firstDelivery":
+            t.textContent = "DELIVER PARCEL #1404 // BLOCK 7";
+            o.textContent = "Deliver the parcel to Residential Block 7 customer drop point.";
+            break;
+        case "cafePickup":
+            t.textContent = "HOT EXPRESS // CAFE SAFFRON";
+            o.textContent = "Pick up priority food order from Cafe Saffron counter.";
+            tm.textContent = "";
+            break;
+        case "cafeDelivery":
+            t.textContent = "DELIVER EXPRESS // RESIDENCE";
+            o.textContent = "Deliver hot order before the timer expires!";
+            break;
+        case "alleyChoice":
+            t.textContent = "OFF-THE-BOOKS CONTRACT";
+            o.textContent = "Return to dispatch desk or inspect the suspicious alleyway drop.";
+            tm.textContent = "";
+            break;
+        case "alleyDelivery":
+            t.textContent = "UNMARKED PACKAGE // ALLEYWAY";
+            o.textContent = "Drop the unmarked package at the alleyway exchange zone.";
+            break;
+        default:
+            t.textContent = "SHIFT COMPLETE";
+            o.textContent = "All assigned courier orders fulfilled.";
+            tm.textContent = "";
+    }
+}
+
+function startDelivery(nextQuest, timeLimit, reward){
+    deliveryTimer = timeLimit;
+    baseReward = reward;
+    setQuest(nextQuest);
+    soundFx.phoneMsg();
+}
+
+function updateDelivery(dt){
+    if(deliveryTimer > 0){
+        deliveryTimer -= dt;
+        document.getElementById("timer").textContent = "DELIVERY TIMER: " + Math.ceil(deliveryTimer) + "s";
+        if(deliveryTimer <= 0){
+            document.getElementById("timer").textContent = "LATE DELIVERY PENALTY ACTIVE";
+        }
+    }
+}
+
+let activeInteractable = null;
+
+function findNearestInteraction(){
+    let nearest = null;
+    let minDist = 3.5;
+    const px = player.position.x;
+    const pz = player.position.z;
+
+    interactables.forEach(zone => {
+        const d = Math.hypot(zone.position.x - px, zone.position.z - pz);
+        if(d < minDist){
+            minDist = d;
+            nearest = zone;
+        }
+    });
+
+    // Check scooter mount distance
+    const distToScooter = Math.hypot(scooterMesh.position.x - px, scooterMesh.position.z - pz);
+    if(distToScooter < 3.0 && !gameState.scooter.mounted){
+        document.getElementById("scooterBadge").textContent = "NEAR SCOOTER • PRESS [F] TO MOUNT";
+    } else if(gameState.scooter.mounted){
+        document.getElementById("scooterBadge").textContent = "SCOOTER MOUNTED • [F] DISMOUNT • [H] LIGHTS";
+    } else {
+        document.getElementById("scooterBadge").textContent = "ON FOOT • [F] MOUNT SCOOTER";
+    }
+
+    const prompt = document.getElementById("interact");
+    if(nearest){
+        activeInteractable = nearest;
+        prompt.style.display = "block";
+        prompt.textContent = "[ E ] " + nearest.userData.label;
+    } else {
+        activeInteractable = null;
+        prompt.style.display = "none";
+    }
+}
+
+function interact(){
+    if(!activeInteractable) return;
+    soundFx.click();
+    const id = activeInteractable.userData.interaction;
+
+    if(id === "hq"){
+        if(gameState.story.quest === "gotoHQ"){
+            openDialogue("MARA (DISPATCH)", "Morning Adam. Hope you slept well. Parcel #1404 is bagged and ready for Block 7.", [
+                { text: "ACCEPT MANIFEST", action: () => {
+                    closeDialogue();
+                    startDelivery("firstDelivery", 70, 60);
+                }}
+            ]);
+        } else if(gameState.story.quest === "alleyChoice"){
+            openAlleyChoice();
+        } else {
+            openDialogue("MARA (DISPATCH)", "Keep moving Adam, delivery ratings drop every minute you idle at the desk.", [
+                { text: "BACK TO WORK", action: closeDialogue }
+            ]);
+        }
+    } else if(id === "block7"){
+        if(gameState.story.quest === "firstDelivery"){
+            completeCurrentDelivery("cafePickup");
+            openDialogue("RESIDENT 14B", "Right on time courier! Here's your tip. Smells like coffee is next on your route.", [
+                { text: "THANK YOU", action: closeDialogue }
+            ]);
+        }
+    } else if(id === "cafe"){
+        if(gameState.story.quest === "cafePickup"){
+            openDialogue("BARISTA", "Order for West End is packed hot! Better hurry before it gets lukewarm.", [
+                { text: "GRAB ORDER", action: () => {
+                    closeDialogue();
+                    startDelivery("cafeDelivery", 55, 90);
+                }}
+            ]);
+        }
+    } else if(id === "alley"){
+        if(gameState.story.quest === "alleyDelivery"){
+            completeCurrentDelivery("complete");
+            openDialogue("MYSTERIOUS CONTACT", "Package verified intact. You asked no questions. Take your cut.", [
+                { text: "TAKE CASH & LEAVE", action: () => {
+                    closeDialogue();
+                    gameState.story.loyalty -= 2;
+                    evaluateEnding();
+                }}
+            ]);
+        }
+    } else if(id === "shadyGuy"){
+        openDialogue("SUSPICIOUS STRANGER", "Psst. Courier. Looking to make real money? Ask dispatch about the unlisted alley run.", [
+            { text: "INTERESTING...", action: () => {
+                gameState.story.curiosity += 2;
+                closeDialogue();
+            }},
+            { text: "NOT INTERESTED", secondary:true, action: closeDialogue }
+        ]);
+    }
+}
+
+function completeCurrentDelivery(nextQuest){
+    soundFx.deliver();
+    let rating = (deliveryTimer > 40) ? 5.0 : (deliveryTimer > 20) ? 4.5 : 4.0;
+    let reward = (deliveryTimer <= 0) ? Math.floor(baseReward * 0.5) : baseReward;
+
+    gameState.player.money += reward;
+    gameState.player.deliveries++;
+    gameState.player.ratingSum += rating;
+    gameState.player.ratingCount++;
+
+    updateHUD();
+    setQuest(nextQuest);
+    saveSystem.save();
+}
+
+function openAlleyChoice(){
+    openDialogue("DISPATCH (PRIVATE CHANNEL)", "Adam, there is one last private courier bag. Off-the-books. Deliver to the alleyway.", [
+        { text: "ACCEPT PRIVATE RUN ($400)", action: () => {
+            gameState.story.alleyAccepted = true;
+            closeDialogue();
+            startDelivery("alleyDelivery", 80, 400);
+        }},
+        { text: "DECLINE (CLOCK OUT)", secondary: true, action: () => {
+            closeDialogue();
+            gameState.story.loyalty += 2;
+            evaluateEnding();
+        }}
+    ]);
+}
+
+function evaluateEnding(){
+    document.exitPointerLock();
+    const screen = document.getElementById("glitch");
+    const heading = document.getElementById("glitchHeading");
+    const sub = document.getElementById("glitchSub");
+
+    if(gameState.story.curiosity >= 2){
+        heading.textContent = "THE LOOP SHATTERS";
+        sub.textContent = "You probed past your courier protocol. You uncovered the raw data binding the city together. You are no longer just an operative — you are awake.";
+        heading.style.color = "#4ee1ff";
+    } else if(gameState.story.loyalty < 0){
+        heading.textContent = "ACCOUNT TERMINATED";
+        sub.textContent = "SwiftDrop algorithmic telemetry caught your unauthorized contraband run. Enforcers have locked your driver terminal.";
+        heading.style.color = "#ff4e4e";
+    } else {
+        heading.textContent = "SHIFT COMPLETE // GOOD WORK";
+        sub.textContent = "Deliveries verified on time. Driver rating preserved at 5.00★. Rest well Adam — shift resumes tomorrow.";
+        heading.style.color = "#4eff7e";
+    }
+
+    screen.style.display = "flex";
+    saveSystem.reset();
+}
+
+/* =========================================================
+   DIALOGUE UI
+========================================================= */
+function openDialogue(name, text, choices){
+    document.exitPointerLock();
+    document.getElementById("dialogue").style.display = "block";
+    document.getElementById("dialogueName").textContent = name;
+    document.getElementById("dialogueText").textContent = text;
+    const box = document.getElementById("dialogueChoices");
+    box.innerHTML = "";
+    choices.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "choiceBtn" + (c.secondary ? " secondary" : "");
+        btn.textContent = c.text;
+        btn.onclick = () => {
+            soundFx.click();
+            c.action();
+        };
+        box.appendChild(btn);
+    });
+}
+
+function closeDialogue(){
+    document.getElementById("dialogue").style.display = "none";
+    document.getElementById("gameCanvas").requestPointerLock();
+}
+
+/* =========================================================
+   HUD & MINIMAP
+========================================================= */
+function updateHUD(){
+    document.getElementById("money").textContent = "$" + gameState.player.money;
+    const rating = gameState.player.ratingCount > 0 ? (gameState.player.ratingSum / gameState.player.ratingCount) : 5.0;
+    document.getElementById("rating").textContent = "DRIVER RATING ★ " + rating.toFixed(2);
+}
+
+function drawMinimap(){
+    const canvas = document.getElementById("minimap");
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, 160, 160);
+    ctx.fillStyle = "#0c1117";
+    ctx.fillRect(0, 0, 160, 160);
+
+    // Roads
+    ctx.strokeStyle = "#252e3c";
+    ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(80, 0); ctx.lineTo(80, 160); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, 80); ctx.lineTo(160, 80); ctx.stroke();
+
+    function mapX(x){ return 80 + (x / 130) * 70; }
+    function mapZ(z){ return 80 + (z / 130) * 70; }
+
+    // Quest objective blip
+    let target = null;
+    switch(gameState.story.quest){
+        case "gotoHQ": case "firstDeliveryPickup": case "alleyChoice": target = { x:0, z:-14 }; break;
+        case "firstDelivery": target = { x:45, z:30 }; break;
+        case "cafePickup": case "cafeDelivery": target = { x:-55, z:34 }; break;
+        case "alleyDelivery": target = { x:-33.5, z:-5 }; break;
+    }
+
+    if(target){
+        ctx.fillStyle = "#ffcc4e";
+        ctx.beginPath(); ctx.arc(mapX(target.x), mapZ(target.z), 5, 0, Math.PI*2); ctx.fill();
+    }
+
+    // Scooter blip
+    ctx.fillStyle = "#f6bd60";
+    ctx.beginPath(); ctx.arc(mapX(scooterMesh.position.x), mapZ(scooterMesh.position.z), 3.5, 0, Math.PI*2); ctx.fill();
+
+    // Player blip
+    ctx.fillStyle = "#4ee1ff";
+    ctx.beginPath(); ctx.arc(mapX(player.position.x), mapZ(player.position.z), 4, 0, Math.PI*2); ctx.fill();
+}
+
+/* =========================================================
+   SMARTPHONE OS APP SIMULATION
+========================================================= */
+function openPhoneApp(appName){
+    soundFx.click();
+    const scr = document.getElementById("phoneScreen");
+    const title = document.getElementById("phoneHeaderTitle");
+    scr.innerHTML = "";
+
+    if(appName === "messages"){
+        title.textContent = "MESSAGES (3)";
+        gameState.phone.messages.forEach(m => {
+            const item = document.createElement("div");
+            item.className = "msgItem";
+            item.innerHTML = `<div class="msgFrom"><span>${m.from}</span><span>${m.time}</span></div><div class="msgText">${m.text}</div>`;
+            scr.appendChild(item);
+        });
+    } else if(appName === "news"){
+        title.textContent = "URBAN WIRE NEWS";
+        scr.innerHTML = `
+            <div class="msgItem">
+                <div class="msgFrom"><span>URBAN LOGISTICS</span><span>16:00</span></div>
+                <div class="msgText">SwiftDrop reports 18% record surge in courier demand across the downtown core.</div>
+            </div>
+            <div class="msgItem">
+                <div class="msgFrom"><span>GRID SECURITY</span><span>14:30</span></div>
+                <div class="msgText">Municipal power authority notices microsecond timing anomalies near Sector 0.</div>
+            </div>
+        `;
+    } else if(appName === "map"){
+        title.textContent = "GPS NAVIGATION";
+        scr.innerHTML = `
+            <div class="msgItem">
+                <div class="msgFrom"><span>ACTIVE ROUTE</span><span>LIVE</span></div>
+                <div class="msgText">Target: ${document.getElementById("questTitle").textContent}<br>Coordinates verified on courier HUD.</div>
+            </div>
+        `;
+    } else {
+        title.textContent = appName.toUpperCase();
+        scr.innerHTML = `<div class="msgItem"><div class="msgText">Application synchronized with SwiftDrop Mobile OS.</div></div>`;
+    }
+}
+
+function renderPhoneHome(){
+    const scr = document.getElementById("phoneScreen");
+    document.getElementById("phoneHeaderTitle").textContent = "SWIFTDROP MOBILE";
+    scr.innerHTML = `
+        <div class="appGrid">
+            <div class="appTile" onclick="openPhoneApp('messages')">
+                <div class="appIcon" style="background:#1b6fff;">💬</div>
+                <span class="appLabel">Messages</span>
+            </div>
+            <div class="appTile" onclick="openPhoneApp('news')">
+                <div class="appIcon" style="background:#ff5722;">📰</div>
+                <span class="appLabel">News</span>
+            </div>
+            <div class="appTile" onclick="openPhoneApp('map')">
+                <div class="appIcon" style="background:#00c853;">🗺️</div>
+                <span class="appLabel">Map</span>
+            </div>
+            <div class="appTile" onclick="openPhoneApp('driver')">
+                <div class="appIcon" style="background:#ffd600; color:#000;">⭐</div>
+                <span class="appLabel">Driver</span>
+            </div>
+            <div class="appTile" onclick="openPhoneApp('music')">
+                <div class="appIcon" style="background:#e91e63;">🎵</div>
+                <span class="appLabel">Audio</span>
+            </div>
+            <div class="appTile" onclick="openPhoneApp('settings')">
+                <div class="appIcon" style="background:#607d8b;">⚙️</div>
+                <span class="appLabel">Settings</span>
+            </div>
+        </div>
+    `;
+}
+
+function togglePhone(){
+    soundFx.phoneMsg();
+    const phone = document.getElementById("phoneOverlay");
+    if(phone.style.display === "flex"){
+        phone.style.display = "none";
+        document.getElementById("gameCanvas").requestPointerLock();
+    } else {
+        document.exitPointerLock();
+        renderPhoneHome();
+        phone.style.display = "flex";
+    }
+}
+
+/* =========================================================
+   INITIALIZATION & MAIN GAME LOOP
+========================================================= */
+function init3D(){
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x76828f);
+    scene.fog = new THREE.Fog(0x76828f, 50, 180);
+
+    camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 350);
+
+    renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("gameCanvas"),
+        antialias: true,
+        powerPreference: "high-performance"
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    // Butter-smooth lighting (No heavy shadow maps or bloom shader passes)
+    const ambient = new THREE.HemisphereLight(0xdbe3ed, 0x24282f, 1.8);
+    scene.add(ambient);
+
+    const sun = new THREE.DirectionalLight(0xfff6ea, 1.25);
+    sun.position.set(60, 90, 45);
+    scene.add(sun);
+
+    createWorld();
+    createPlayer();
+
+    window.addEventListener("resize", () => {
+        if(!camera || !renderer) return;
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    animate();
+}
+
+function animate(){
+    requestAnimationFrame(animate);
+    if(!renderer) return;
+    const dt = Math.min(clock.getDelta(), 0.05);
+
+    if(document.getElementById("game").style.display === "block"){
+        updatePlayer(dt);
+        updateTraffic(dt);
+        updateNPCs(dt);
+        updateDelivery(dt);
+        findNearestInteraction();
+        drawMinimap();
+        renderer.render(scene, camera);
+    }
+}
+
+/* =========================================================
+   INPUT & EVENT BINDINGS
+========================================================= */
+window.addEventListener("keydown", (e) => {
+    keys[e.code] = true;
+
+    if(["KeyW","KeyA","KeyS","KeyD","Space","ShiftLeft"].includes(e.code)){
+        e.preventDefault();
+    }
+
+    if(e.code === "KeyE" && !e.repeat){
+        interact();
+    }
+
+    // Mount / Dismount Scooter
+    if(e.code === "KeyF" && !e.repeat){
+        const px = player.position.x;
+        const pz = player.position.z;
+        const dist = Math.hypot(scooterMesh.position.x - px, scooterMesh.position.z - pz);
+
+        if(!gameState.scooter.mounted && dist < 3.0){
+            gameState.scooter.mounted = true;
+            soundFx.click();
+        } else if(gameState.scooter.mounted){
+            gameState.scooter.mounted = false;
+            // Dismount slightly to the left
+            player.position.set(
+                scooterMesh.position.x + Math.cos(gameState.scooter.yaw) * 1.2,
+                0,
+                scooterMesh.position.z - Math.sin(gameState.scooter.yaw) * 1.2
+            );
+            soundFx.click();
+        }
+    }
+
+    // Toggle Scooter Headlight
+    if(e.code === "KeyH" && !e.repeat){
+        gameState.scooter.headlight = !gameState.scooter.headlight;
+        scooterHeadlight.visible = gameState.scooter.headlight;
+        soundFx.click();
+    }
+
+    // Phone OS toggle
+    if((e.code === "Tab" || e.code === "KeyM") && !e.repeat){
+        e.preventDefault();
+        togglePhone();
+    }
+
+    // Driver Profile Modal
+    if(e.code === "KeyP" && !e.repeat){
+        const modal = document.getElementById("profileModal");
+        if(modal.style.display === "flex"){
+            modal.style.display = "none";
+            document.getElementById("gameCanvas").requestPointerLock();
+        } else {
+            document.exitPointerLock();
+            document.getElementById("modalArchetype").textContent = gameState.player.archetype;
+            document.getElementById("modalDeliveries").textContent = gameState.player.deliveries;
+            document.getElementById("modalMoney").textContent = "$" + gameState.player.money;
+            const rating = gameState.player.ratingCount ? (gameState.player.ratingSum / gameState.player.ratingCount) : 5.0;
+            document.getElementById("modalRating").textContent = rating.toFixed(2) + " ★";
+            modal.style.display = "flex";
+        }
+    }
+
+    // Audio Mute toggle
+    if(e.code === "KeyN" && !e.repeat){
+        const isM = soundFx.toggleMute();
+        document.getElementById("perfPill").textContent = isM ? "AUDIO MUTED" : "60 FPS • SMOOTH";
+    }
+
+    if(e.code === "Escape"){
+        document.exitPointerLock();
+    }
+});
+
+window.addEventListener("keyup", (e) => { keys[e.code] = false; });
+
+// Mouse look
+window.addEventListener("mousemove", (e) => {
+    if(document.pointerLockElement === document.getElementById("gameCanvas")){
+        yaw -= e.movementX * 0.0022;
+        pitch -= e.movementY * 0.0022;
+        pitch = Math.max(-1.45, Math.min(1.45, pitch));
+    }
+});
+
+// UI Buttons
+document.getElementById("startBtn").onclick = beginQuestionnaire;
+document.getElementById("resetBtn").onclick = () => {
+    if(confirm("Reset all courier data and restore fresh shift?")){
+        saveSystem.reset();
+        location.reload();
+    }
+};
+
+document.getElementById("enterGame").onclick = () => {
+    soundFx.click();
+    document.getElementById("profileReveal").style.display = "none";
+    document.getElementById("game").style.display = "block";
+    document.getElementById("hud").style.display = "block";
+    setQuest(gameState.story.quest || "gotoHQ");
+    updateHUD();
+    document.getElementById("gameCanvas").addEventListener("click", () => {
+        document.getElementById("gameCanvas").requestPointerLock();
+    });
+    document.getElementById("gameCanvas").requestPointerLock();
+};
+
+document.getElementById("phoneHudBtn").onclick = togglePhone;
+document.getElementById("phoneCloseBtn").onclick = togglePhone;
+document.getElementById("phoneBackBtn").onclick = renderPhoneHome;
+
+document.getElementById("closeProfileBtn").onclick = () => {
+    document.getElementById("profileModal").style.display = "none";
+    document.getElementById("gameCanvas").requestPointerLock();
+};
+
+document.getElementById("returnTitle").onclick = () => { location.reload(); };
+
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("titleScreen").style.display = "flex";
+        init3D();
+    }, 600);
+});
+</script>
+
+</body>
+</html>
